@@ -1,6 +1,6 @@
 import { ValidationError } from '#utils/errorHandler.js';
 import { NextFunction, Request, Response } from 'express';
-import * as z from 'zod';
+import { z } from 'zod';
 
 export const validateRequest = (schema: z.ZodObject) => {
   return (req: Request, res: Response, next: NextFunction): void => {

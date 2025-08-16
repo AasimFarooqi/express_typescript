@@ -1,5 +1,5 @@
 import app from '#app.js';
-import prisma from '#config/database.js';
+import { prisma } from '#config/database.js';
 import logger from '#config/logger.js';
 
 const server = app.listen(process.env.PORT, () => {
