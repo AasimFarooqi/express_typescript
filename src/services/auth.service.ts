@@ -41,7 +41,7 @@ export class AuthService {
       incrementTokenVersion = tokenVersion + 1;
       tokenVersionStored = incrementTokenVersion;
     } else {
-      tokenVersion = 0;
+      tokenVersion = 1;
       tokenVersionStored = tokenVersion;
     }
 
@@ -63,6 +63,7 @@ export class AuthService {
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
     });
+
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
