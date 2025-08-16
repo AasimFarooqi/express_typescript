@@ -1,0 +1,16 @@
+import path from 'node:path';
+import { defineConfig } from 'prisma/config';
+
+export default defineConfig({
+  migrations: {
+    path: path.join('prisma', 'migrations'),
+    seed: 'tsx scripts/dev.seed.ts',
+  },
+  schema: path.join('prisma', 'schema.prisma'),
+  typedSql: {
+    path: path.join('prisma', 'queries'),
+  },
+  views: {
+    path: path.join('prisma', 'views'),
+  },
+});
