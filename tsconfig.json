@@ -6,11 +6,16 @@
     "moduleResolution": "NodeNext",
     "lib": ["ES2022"],
     "types": ["node"],
+    "rootDir": "src",                     // ✅ Fix TS2210 (define project root)
+    "outDir": "dist",
+    "baseUrl": ".",                       // ✅ Enables path mapping
+    "paths": {                            // ✅ Match package.json imports
+      "#*": ["src/*"]
+    },
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "outDir": "dist"
+    "forceConsistentCasingInFileNames": true
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]
