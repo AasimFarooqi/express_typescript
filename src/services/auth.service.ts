@@ -11,7 +11,7 @@ import jwt, { Secret } from 'jsonwebtoken';
 const prisma = new PrismaClient();
 
 export class AuthService {
-  async login(email: string, password: string, res: Response) {
+  async login(email: string, password: string, res: Response, client: string) {
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
       throw new AppError(
@@ -56,31 +56,47 @@ export class AuthService {
       where: { id: user.id },
     });
 
-    res.cookie('accessToken', accessToken, {
-      httpOnly: true,
-      maxAge: 15 * 60 * 1000, // 15 min in milliseconds
-      path: '/',
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-    });
+    if (client === 'web') {
+      res.cookie('accessToken', accessToken, {
+        httpOnly: true,
+        maxAge: 15 * 60 * 1000, // 15 min in milliseconds
+        path: '/',
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+      });
 
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
-      path: '/',
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-    });
+      res.cookie('refreshToken', refreshToken, {
+        httpOnly: true,
+        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+        path: '/',
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+      });
 
-    return {
-      user: {
-        email: user.email,
-        firstName: user.firstName,
-        id: user.id,
-        lastName: user.lastName,
-        roleId: user.roleID,
-      },
-    };
+      return {
+        user: {
+          email: user.email,
+          firstName: user.firstName,
+          id: user.id,
+          lastName: user.lastName,
+          roleId: user.roleID,
+        },
+      };
+    }
+
+    if (client === 'mobile') {
+      return {
+        accessToken: accessToken,
+        refreshToken: refreshToken,
+        user: {
+          email: user.email,
+          firstName: user.firstName,
+          id: user.id,
+          lastName: user.lastName,
+          roleId: user.roleID,
+        },
+      };
+    }
   }
 
   private generateAccessToken(userId: number, roleId: number): string {

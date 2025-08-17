@@ -15,8 +15,10 @@ export class AuthController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
+      const userAgent = req.get('X-Client-Type')?.trim().toLowerCase() ?? '';
+
       const { email, password } = req.body;
-      return await this.authService.login(email, password, res);
+      return await this.authService.login(email, password, res, userAgent);
     });
   };
 }
