@@ -1,22 +1,18 @@
 {
-  "extends": "@tsconfig/tsconfig.json",
+  "extends": "@tsconfig/node20/tsconfig.json",
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
+    "module": "NodeNext",               // ✅ matches moduleResolution
     "moduleResolution": "NodeNext",
     "lib": ["ES2022"],
-    "types": ["node"],
-    "rootDir": "src",                     // ✅ Fix TS2210 (define project root)
+    "types": ["node"],                  // ✅ requires @types/node in dependencies
+    "rootDir": "src",
     "outDir": "dist",
-    "baseUrl": ".",                       // ✅ Enables path mapping
-    "paths": {                            // ✅ Match package.json imports
-      "#*": ["src/*"]
-    },
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
 }
