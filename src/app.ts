@@ -9,6 +9,7 @@ import { authLimiter } from '#middleware/rateLimiter.js';
 import { requestId } from '#middleware/requestId.js';
 import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import { ErrorRequestHandler } from 'express';
@@ -29,8 +30,9 @@ const setupMiddleware = (app: express.Application) => {
 
   // Data json and form with override method
   app.use(express.json());
-  app.use(express.urlencoded());
+  app.use(express.urlencoded({ extended: true }));
   app.use(methodOverride()); /* To do actual implementation if needed */
+  app.use(cookieParser());
 
   // Monitoring
   app.use(loggingMiddleware);

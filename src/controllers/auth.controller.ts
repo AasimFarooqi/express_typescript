@@ -1,19 +1,24 @@
+import { TypedRequestBody } from '#@types/express/index.js';
 import { BaseController } from '#controllers/base.controller.js';
 import { AuthService } from '#services/auth.service.js';
-import { loginSchema } from '#validators/auth.validator.js';
 // import { AppError } from '#utils/appError';
-import { NextFunction, Request, Response } from 'express';
-import { z } from 'zod';
+import { NextFunction, Response } from 'express';
 
 export class AuthController extends BaseController {
   constructor(private authService: AuthService) {
     super();
   }
 
-  login = (req: Request, res: Response, next: NextFunction): void => {
-    this.handleRequest(req, res, next, async () => {
-      const { email, password } = req.body as z.infer<typeof loginSchema>;
-      return await this.authService.login(email, password, res);
+  login = async (
+    req: TypedRequestBody<{ email: string; password: string }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      const userAgent = req.get('X-Client-Type')?.trim().toLowerCase() ?? '';
+
+      const { email, password } = req.body;
+      return await this.authService.login(email, password, res, userAgent);
     });
   };
 }

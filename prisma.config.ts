@@ -4,7 +4,10 @@ import { defineConfig } from 'prisma/config';
 export default defineConfig({
   migrations: {
     path: path.join('prisma', 'migrations'),
-    seed: 'tsx scripts/dev.seed.ts',
+    seed:
+      process.env.NODE_ENV === 'production'
+        ? 'tsx scripts/prod.seed.ts'
+        : 'tsx scripts/dev.seed.ts',
   },
   schema: path.join('prisma', 'schema.prisma'),
   typedSql: {
