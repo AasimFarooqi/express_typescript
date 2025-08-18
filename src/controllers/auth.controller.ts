@@ -21,4 +21,8 @@ export class AuthController extends BaseController {
       return await this.authService.login(email, password, res, userAgent);
     });
   };
+
+  test = () => {
+    //
+  };
 }

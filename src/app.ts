@@ -14,6 +14,7 @@ import cors from 'cors';
 import express from 'express';
 import { ErrorRequestHandler } from 'express';
 import methodOverride from 'method-override';
+import 'dotenv/config';
 
 const app = express();
 

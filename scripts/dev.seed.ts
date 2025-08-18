@@ -4,8 +4,8 @@ const prisma = new PrismaClient();
 
 async function main() {
   // Clear existing data
-  await prisma.role.deleteMany({});
-  await prisma.user.deleteMany({});
+  // await prisma.role.deleteMany({});
+  // await prisma.user.deleteMany({});
 
   // Create development test user and roles
   const roles = await Promise.all([

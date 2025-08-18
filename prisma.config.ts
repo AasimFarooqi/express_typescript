@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { defineConfig } from 'prisma/config';
+import 'dotenv/config';
 
 export default defineConfig({
   migrations: {
@@ -9,7 +10,7 @@ export default defineConfig({
         ? 'tsx scripts/prod.seed.ts'
         : 'tsx scripts/dev.seed.ts',
   },
-  schema: path.join('prisma', 'schema.prisma'),
+  schema: path.join('prisma'),
   typedSql: {
     path: path.join('prisma', 'queries'),
   },

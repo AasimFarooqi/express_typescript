@@ -48,11 +48,12 @@ export class AuthService {
     const accessToken = this.generateAccessToken(user.id, user.roleID);
     const refreshToken = this.generateRefreshToken(
       user.id,
+      user.roleID,
       incrementTokenVersion,
     );
 
     await prisma.user.update({
-      data: { refreshToken: refreshToken, tokenVersion: tokenVersionStored },
+      data: { tokenVersion: tokenVersionStored },
       where: { id: user.id },
     });
 
@@ -108,7 +109,11 @@ export class AuthService {
     });
   }
 
-  private generateRefreshToken(userId: number, tVersion: number): string {
+  private generateRefreshToken(
+    userId: number,
+    roleId: number,
+    tVersion: number,
+  ): string {
     const secret = process.env.REFRESH_TOKEN_SECRET as Secret;
     const expiry = process.env.REFRESH_TOKEN_EXPIRY as StringValue;
 

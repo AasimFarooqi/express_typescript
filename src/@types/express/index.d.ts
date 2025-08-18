@@ -6,8 +6,8 @@ declare global {
     interface Request {
       requestId: string;
       user: {
-        roleId: string;
-        userId: string;
+        roleId: number;
+        userId: number;
       };
     }
   }

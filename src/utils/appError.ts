@@ -1,4 +1,4 @@
-import { ErrorCode } from "./errorCodes.js";
+import { ErrorCode } from './errorCodes.js';
 
 export class AppError extends Error {
   public readonly code: ErrorCode;
