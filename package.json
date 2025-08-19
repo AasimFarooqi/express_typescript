@@ -1,7 +1,7 @@
 {
   "name": "hpds_backend",
   "version": "1.0.0",
-  "description": "n Express TypeScript backend for HPDS",
+  "description": "An Express TypeScript backend for HPDS",
   "type": "module",
   "scripts": {
     "dev": "tsx --watch src/index.ts",
@@ -10,7 +10,7 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "format": "prettier --write .",
+    "format": "prettier --write \"**/*.{ts,json}\"",
     "format:check": "prettier --check .",
     "test": "vitest",
     "test:run": "vitest --run",

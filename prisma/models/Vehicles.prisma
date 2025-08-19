@@ -1,0 +1,33 @@
+enum VehicleStatus {
+  Available
+  InUse
+  InMaintenance
+  OutOfService
+}
+model Vehicle {
+  id                      Int             @id @default(autoincrement())
+  company                 Company         @relation(fields: [companyID], references: [id])
+  companyID               Int  
+  terminal                Terminal        @relation(fields: [terminalID], references: [id])           
+  terminalID              Int
+  type                    VehicleType?    @relation(fields: [typeID], references: [id])
+  typeID                  Int?           
+  make                    String
+  model                   String
+  year                    Int
+  licensePlate            String          @unique 
+  vin                     String          @unique
+  currentStatus           VehicleStatus   @default(Available) 
+  currentOdometer         Float           @default(0.00) 
+  fuelType                String          
+  insurancePolicyNumber   String?         
+  insuranceExpiry         DateTime?       
+  cvseInspectionExpiry    DateTime?       
+  registrationExpiry      DateTime?       
+  purchaseDate            DateTime?       
+  purchasePrice           Float?          
+  notes                   String?
+  isActive                Boolean         @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}

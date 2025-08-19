@@ -6,9 +6,16 @@ async function main() {
   // Only seed if the table is empty
   const userCount = await prisma.user.count();
   const roleCount = await prisma.role.count();
+  const companyCount = await prisma.company.count();
 
-  if (userCount === 0 && roleCount === 0) {
-    // Create admin users and roles
+  if (userCount === 0 && roleCount === 0 && companyCount === 0) {
+    // Create development test user and roles and company
+    const company = await prisma.company.create({
+      data: {
+        name: 'Viver Tech',
+      },
+    });
+
     const roles = await Promise.all([
       prisma.role.create({
         data: {
@@ -45,6 +52,7 @@ async function main() {
     const hashedPassword = await bcrypt.hash('Password123!', 12);
     const user = prisma.user.create({
       data: {
+        companyID: company.id,
         email: 'superuser@superuser.com',
         firstName: 'Super',
         lastName: 'User',
