@@ -1,4 +1,3 @@
-import { cache } from '#middleware/cacheMiddleware.js';
 import { errorHandler } from '#middleware/errorHandler.js';
 import { loggingMiddleware } from '#middleware/loggingMiddleware.js';
 // import userRoutes from '@/routes/user.routes';
@@ -9,12 +8,14 @@ import { authLimiter } from '#middleware/rateLimiter.js';
 import { requestId } from '#middleware/requestId.js';
 import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
+import userRoutes from '#routes/user.route.js';
+import vehicleRoutes from '#routes/vehicle.route.js';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import { ErrorRequestHandler } from 'express';
-import methodOverride from 'method-override';
 import 'dotenv/config';
+import methodOverride from 'method-override';
 
 const app = express();
 
@@ -61,10 +62,8 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
-// app.use('/api/users', userRoutes);
-
-// cache middleware before error handler
-app.use('/api/users', cache({ duration: 300 }));
+app.use('/api/vehicle', vehicleRoutes);
+app.use('/api/user', userRoutes);
 
 // Add this as the last middleware (before error handler)
 app.use(notFoundHandler);

@@ -1,0 +1,65 @@
+import { TypedRequestBody } from '#@types/express/index.js';
+import { BaseController } from '#controllers/base.controller.js';
+import { UserService } from '#services/user.service.js';
+import { AppError } from '#utils/appError.js';
+import { ErrorCode } from '#utils/errorCodes.js';
+import { NextFunction, Response } from 'express';
+
+export class UserController extends BaseController {
+  constructor(private userService: UserService) {
+    super();
+  }
+
+  getUserById = async (
+    req: TypedRequestBody<{ id: number }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+      const userId = req.body.id;
+
+      return await this.userService.getUserById(userId, companyID);
+    });
+  };
+
+  updateUser = async (
+    req: TypedRequestBody<{
+      data: Partial<{
+        tokenVersion: number;
+      }>;
+      id: number;
+    }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+      const data = {
+        ...req.body.data,
+      };
+
+      return await this.userService.updateUser(req.body.id, companyID, data);
+    });
+  };
+}

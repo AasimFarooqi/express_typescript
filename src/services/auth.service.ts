@@ -98,7 +98,7 @@ export class AuthService {
   ) {
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
-      maxAge: 15 * 60 * 1000, // 15 min in milliseconds
+      maxAge: Date.now() + 15 * 60 * 1000, // 15 min in milliseconds
       path: '/',
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
@@ -106,7 +106,7 @@ export class AuthService {
 
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+      maxAge: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
       path: '/',
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',

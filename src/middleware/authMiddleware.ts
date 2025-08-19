@@ -27,8 +27,10 @@ export const requireAuth = async (
 
     if (userAgent === 'web') {
       await webAuth(req, res, next);
+      console.log('this');
     } else if (userAgent === 'mobile') {
       mobileAuth(req, next);
+      console.log('that');
     } else {
       throw new AppError(
         ErrorCode.BAD_REQUEST,
@@ -45,7 +47,7 @@ export const requireAuth = async (
 
 const webAuth = async (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies.accessToken as string;
-
+  console.log(token, 'Token found');
   if (!token) {
     logger.warn({
       context: 'AuthMiddleware.requireAuth',
@@ -106,6 +108,7 @@ const refreshWebAuth = async (
     const isTokenVersionValid = await checkTokenVersion(
       decoded.userId,
       decoded.tVersion,
+      decoded.companyId,
     );
 
     generateNewAccessAndRefresh(
@@ -182,18 +185,22 @@ const mobileAuth = (req: Request, next: NextFunction) => {
   }
 };
 
-const checkTokenVersion = async (id: number, tVersion: number) => {
+const checkTokenVersion = async (
+  id: number,
+  tVersion: number,
+  companyID: number,
+) => {
   try {
     let tokenValid: boolean | null = null;
     const userServiceInstance = new UserService();
-    const returnedUser = await userServiceInstance.getUserById(id);
+    const returnedUser = await userServiceInstance.getUserById(id, companyID);
 
     if (returnedUser.tokenVersion !== tVersion) {
       tokenValid = false;
     } else {
       tokenValid = true;
 
-      await userServiceInstance.updateUser(id, {
+      await userServiceInstance.updateUser(id, companyID, {
         tokenVersion: returnedUser.tokenVersion + 1,
       });
     }

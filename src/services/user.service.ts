@@ -5,8 +5,8 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 export class UserService {
-  async getUserById(id: number) {
-    const user = await prisma.user.findUnique({
+  async getUserById(id: number, companyID: number) {
+    const user = await prisma.user.findFirst({
       select: {
         createdAt: true,
         email: true,
@@ -17,7 +17,7 @@ export class UserService {
         tokenVersion: true,
         updatedAt: true,
       },
-      where: { id },
+      where: { companyID, id },
     });
 
     if (!user) {
@@ -35,6 +35,7 @@ export class UserService {
 
   async updateUser(
     id: number,
+    companyID: number,
     data: Partial<{
       tokenVersion: number;
     }>,
