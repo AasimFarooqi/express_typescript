@@ -31,11 +31,11 @@ export const requireAuth = async (
       mobileAuth(req, next);
     } else {
       throw new AppError(
-        ErrorCode.INTERNAL_SERVER_ERROR,
+        ErrorCode.BAD_REQUEST,
         true,
         'Client type mismatch',
         undefined,
-        401,
+        400,
       );
     }
   } catch (error) {
@@ -62,8 +62,13 @@ const webAuth = async (req: Request, res: Response, next: NextFunction) => {
       token,
       process.env.JWT_SECRET as Secret,
     ) as JwtPayload;
-    req.user.userId = decoded.userId;
-    req.user.roleId = decoded.roleId;
+
+    req.user = {
+      companyId: decoded.companyId,
+      roleId: decoded.roleId,
+      userId: decoded.userId,
+    };
+
     next();
   } catch (error) {
     logger.warn({
@@ -102,41 +107,16 @@ const refreshWebAuth = async (
       decoded.userId,
       decoded.tVersion,
     );
-    if (isTokenVersionValid) {
-      const accessToken = generateAccessToken(decoded.userId, decoded.roleId);
-      const refreshToken = generateRefreshToken(
-        decoded.userId,
-        decoded.roleId,
-        decoded.tVersion + 1,
-      );
 
-      res.cookie('accessToken', accessToken, {
-        httpOnly: true,
-        maxAge: 15 * 60 * 1000, // 15 min in milliseconds
-        path: '/',
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
-      });
-
-      res.cookie('refreshToken', refreshToken, {
-        httpOnly: true,
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
-        path: '/',
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
-      });
-
-      req.user.userId = decoded.userId;
-      req.user.roleId = decoded.roleId;
-    } else {
-      throw new AppError(
-        ErrorCode.INVALID_TOKEN,
-        true,
-        'Unauthorized - Invalid token',
-        undefined,
-        401,
-      );
-    }
+    generateNewAccessAndRefresh(
+      isTokenVersionValid,
+      decoded.userId,
+      decoded.roleId,
+      decoded.tVersion,
+      res,
+      req,
+      decoded.companyId,
+    );
 
     next();
   } catch (error) {
@@ -178,7 +158,13 @@ const mobileAuth = (req: Request, next: NextFunction) => {
       token,
       process.env.JWT_SECRET as Secret,
     ) as JwtPayload;
-    req.user.userId = decoded.userId;
+
+    req.user = {
+      companyId: decoded.companyId,
+      roleId: decoded.roleId,
+      userId: decoded.userId,
+    };
+
     next();
   } catch (error) {
     logger.warn({
@@ -220,6 +206,51 @@ const checkTokenVersion = async (id: number, tVersion: number) => {
       userId: id,
     });
     return false;
+  }
+};
+
+const generateNewAccessAndRefresh = (
+  tokenValid: boolean,
+  userId: number,
+  roleId: number,
+  tVersion: number,
+  res: Response,
+  req: Request,
+  companyId: number,
+) => {
+  if (tokenValid) {
+    const accessToken = generateAccessToken(userId, roleId);
+    const refreshToken = generateRefreshToken(userId, roleId, tVersion + 1);
+
+    res.cookie('accessToken', accessToken, {
+      httpOnly: true,
+      maxAge: 15 * 60 * 1000, // 15 min in milliseconds
+      path: '/',
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+    });
+
+    res.cookie('refreshToken', refreshToken, {
+      httpOnly: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+      path: '/',
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+    });
+
+    req.user = {
+      companyId: companyId,
+      roleId: roleId,
+      userId: userId,
+    };
+  } else {
+    throw new AppError(
+      ErrorCode.INVALID_TOKEN,
+      true,
+      'Unauthorized - Invalid token',
+      undefined,
+      401,
+    );
   }
 };
 

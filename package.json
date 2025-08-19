@@ -1,7 +1,7 @@
 {
   "name": "hpds_backend",
   "version": "1.0.0",
-  "description": "An express typescript backend for hpds",
+  "description": "n Express TypeScript backend for HPDS",
   "type": "module",
   "scripts": {
     "dev": "tsx --watch src/index.ts",

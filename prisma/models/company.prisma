@@ -1,0 +1,7 @@
+model Company {
+  id                  Int       @id @default(autoincrement())
+  name                String    @unique
+
+  users               User[]
+  terminals           Terminal[]
+}

@@ -1,7 +1,8 @@
 import { TypedRequestBody } from '#@types/express/index.js';
 import { BaseController } from '#controllers/base.controller.js';
 import { AuthService } from '#services/auth.service.js';
-// import { AppError } from '#utils/appError';
+import { AppError } from '#utils/appError.js';
+import { ErrorCode } from '#utils/errorCodes.js';
 import { NextFunction, Response } from 'express';
 
 export class AuthController extends BaseController {
@@ -22,7 +23,25 @@ export class AuthController extends BaseController {
     });
   };
 
-  test = () => {
-    //
+  logout = async (
+    req: TypedRequestBody<Request>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.userId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'No token provided',
+          undefined,
+          401,
+        );
+      }
+      const userAgent = req.get('X-Client-Type')?.trim().toLowerCase() ?? '';
+
+      await this.authService.logout(req.user.userId, userAgent, res);
+      return { message: 'Logged out successfully' };
+    });
   };
 }

@@ -1,5 +1,7 @@
 model User {
   id                  Int       @id @default(autoincrement())
+  company             Company   @relation(fields: [companyID], references: [id])
+  companyID           Int 
   role                Role      @relation(fields: [roleID], references: [id])
   roleID              Int
   image               String?  
@@ -9,7 +11,7 @@ model User {
   lastName            String   
   phone               String?
   lastLogin           DateTime? 
-  isActive            Int       @default(1)
+  isActive            Boolean   @default(true)
   tokenVersion        Int       @default(0)      
   timezone            String?   @default("UTC")
   createdAt           DateTime  @default(now())

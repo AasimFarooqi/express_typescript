@@ -12,6 +12,6 @@ const authService = new AuthService();
 const authController = new AuthController(authService);
 
 router.post('/login', validateRequest(loginSchema), authController.login);
-router.get('/test', requireAuth, authController.test);
+router.get('/logout', requireAuth, authController.logout);
 
 export default router;
