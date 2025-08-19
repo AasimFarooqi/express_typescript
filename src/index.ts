@@ -32,7 +32,7 @@ const shutdownGracefully = (exitcode: number) => {
     .then(async () => {
       try {
         await prisma.$disconnect();
-        logger.info('Database connections closed');
+        logger.info('Server and database connections closed');
       } catch (err) {
         logger.error(err, 'Error closing Prisma connection');
       }

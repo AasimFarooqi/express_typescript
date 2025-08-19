@@ -27,13 +27,13 @@ export class AuthController extends BaseController {
     req: TypedRequestBody<Request>,
     res: Response,
     next: NextFunction,
-  ) => {
+  ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
       if (!req.user.userId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'No token provided',
+          'User id not found',
           undefined,
           401,
         );
