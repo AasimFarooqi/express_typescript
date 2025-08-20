@@ -1,27 +1,35 @@
-// import { AppError } from '#utils/appError.js';
-// import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, Terminal } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 export class TerminalService {
-  async createTerminal(data: {
-    address: string;
-    city: string;
-    companyID: number;
-    name: string;
-    postalCode: string;
-    province: string;
-  }) {
+  async createTerminal(data: Omit<Terminal, 'createdAt' | 'id' | 'updatedAt'>) {
     return prisma.terminal.create({
       data,
       select: {
         address: true,
         city: true,
         companyID: true,
+        createdAt: true,
+        id: true,
+        isActive: true,
+        managerID: true,
+        name: true,
+        postalCode: true,
+        province: true,
+        updatedAt: true,
+      },
+    });
+  }
+
+  async deleteTerminal(id: number, companyID: number) {
+    return prisma.terminal.delete({
+      select: {
+        address: true,
         id: true,
         name: true,
       },
+      where: { companyID, id },
     });
   }
 
@@ -37,6 +45,26 @@ export class TerminalService {
         postalCode: true,
         province: true,
       },
+    });
+  }
+
+  async updateTerminal(id: number, companyID: number, data: Partial<Terminal>) {
+    return prisma.terminal.update({
+      data,
+      select: {
+        address: true,
+        city: true,
+        companyID: true,
+        createdAt: true,
+        id: true,
+        isActive: true,
+        managerID: true,
+        name: true,
+        postalCode: true,
+        province: true,
+        updatedAt: true,
+      },
+      where: { companyID, id },
     });
   }
 }

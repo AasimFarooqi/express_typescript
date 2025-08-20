@@ -1,28 +1,9 @@
-import { PrismaClient, VehicleStatus } from '@prisma/client';
+import { PrismaClient, Vehicle } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 export class VehicleService {
-  async createVehicle(data: {
-    companyID: number;
-    currentOdometer?: number;
-    currentStatus?: VehicleStatus;
-    cvseInspectionExpiry?: Date;
-    fuelType: string;
-    insuranceExpiry?: Date;
-    insurancePolicyNumber?: string;
-    licensePlate: string;
-    make: string;
-    model: string;
-    notes?: string;
-    purchaseDate?: Date;
-    purchasePrice?: number;
-    registrationExpiry?: Date;
-    terminalID: number;
-    typeID?: number;
-    vin: string;
-    year: number;
-  }) {
+  async createVehicle(data: Omit<Vehicle, 'createdAt' | 'id' | 'updatedAt'>) {
     return prisma.vehicle.create({
       data,
       select: {
@@ -92,31 +73,7 @@ export class VehicleService {
     });
   }
 
-  async updateVehicle(
-    id: number,
-    companyID: number,
-    data: Partial<{
-      companyID: number;
-      currentOdometer?: number;
-      currentStatus?: VehicleStatus;
-      cvseInspectionExpiry?: Date;
-      fuelType: string;
-      insuranceExpiry?: Date;
-      insurancePolicyNumber?: string;
-      isActive?: boolean;
-      licensePlate: string;
-      make: string;
-      model: string;
-      notes?: string;
-      purchaseDate?: Date;
-      purchasePrice?: number;
-      registrationExpiry?: Date;
-      terminalID: number;
-      typeID?: number;
-      vin: string;
-      year: number;
-    }>,
-  ) {
+  async updateVehicle(id: number, companyID: number, data: Partial<Vehicle>) {
     return prisma.vehicle.update({
       data,
       select: {

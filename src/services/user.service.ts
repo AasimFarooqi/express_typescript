@@ -51,7 +51,7 @@ export class UserService {
         roleID: true,
         updatedAt: true,
       },
-      where: { id },
+      where: { companyID, id },
     });
   }
 }

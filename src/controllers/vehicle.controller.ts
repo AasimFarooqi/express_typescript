@@ -3,7 +3,7 @@ import { BaseController } from '#controllers/base.controller.js';
 import { VehicleService } from '#services/vehicle.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { VehicleStatus } from '@prisma/client';
+import { Vehicle } from '@prisma/client';
 import { NextFunction, Response } from 'express';
 
 export class VehicleController extends BaseController {
@@ -13,25 +13,7 @@ export class VehicleController extends BaseController {
 
   createVehicle = async (
     req: TypedRequestBody<{
-      data: {
-        currentOdometer?: number;
-        currentStatus?: VehicleStatus;
-        cvseInspectionExpiry?: Date;
-        fuelType: string;
-        insuranceExpiry?: Date;
-        insurancePolicyNumber?: string;
-        licensePlate: string;
-        make: string;
-        model: string;
-        notes?: string;
-        purchaseDate?: Date;
-        purchasePrice?: number;
-        registrationExpiry?: Date;
-        terminalID: number;
-        typeID?: number;
-        vin: string;
-        year: number;
-      };
+      data: Omit<Vehicle, 'createdAt' | 'id' | 'updatedAt'>;
     }>,
     res: Response,
     next: NextFunction,
@@ -91,26 +73,7 @@ export class VehicleController extends BaseController {
 
   updateVehicle = async (
     req: TypedRequestBody<{
-      data: Partial<{
-        currentOdometer?: number;
-        currentStatus?: VehicleStatus;
-        cvseInspectionExpiry?: Date;
-        fuelType: string;
-        insuranceExpiry?: Date;
-        insurancePolicyNumber?: string;
-        isActive?: boolean;
-        licensePlate: string;
-        make: string;
-        model: string;
-        notes?: string;
-        purchaseDate?: Date;
-        purchasePrice?: number;
-        registrationExpiry?: Date;
-        terminalID: number;
-        typeID?: number;
-        vin: string;
-        year: number;
-      }>;
+      data: Partial<Vehicle>;
       id: number;
     }>,
     res: Response,

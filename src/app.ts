@@ -8,6 +8,7 @@ import { authLimiter } from '#middleware/rateLimiter.js';
 import { requestId } from '#middleware/requestId.js';
 import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
+import terminalRoutes from '#routes/terminal.route.js';
 import userRoutes from '#routes/user.route.js';
 import vehicleRoutes from '#routes/vehicle.route.js';
 import cookieParser from 'cookie-parser';
@@ -64,6 +65,7 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/vehicle', vehicleRoutes);
 app.use('/api/user', userRoutes);
+app.use('/api/terminal', terminalRoutes);
 
 // Add this as the last middleware (before error handler)
 app.use(notFoundHandler);

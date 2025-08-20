@@ -120,8 +120,19 @@ const refreshWebAuth = async (
       req,
       decoded.companyId,
     );
+    const methodsWithBody = ['POST', 'PUT', 'DELETE', 'PATCH'];
 
-    next();
+    if (methodsWithBody.includes(req.method.toUpperCase())) {
+      throw new AppError(
+        ErrorCode.TOKEN_EXPIRED,
+        true,
+        'Refresh token refreshed',
+        undefined,
+        401,
+      );
+    } else {
+      next();
+    }
   } catch (error) {
     logger.warn({
       context: 'AuthMiddleware.requireAuth',

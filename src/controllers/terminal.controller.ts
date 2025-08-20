@@ -1,0 +1,106 @@
+import { TypedRequestBody } from '#@types/express/index.js';
+import { BaseController } from '#controllers/base.controller.js';
+import { TerminalService } from '#services/terminal.service.js';
+import { AppError } from '#utils/appError.js';
+import { ErrorCode } from '#utils/errorCodes.js';
+import { Terminal } from '@prisma/client';
+import { NextFunction, Response } from 'express';
+
+export class TerminalController extends BaseController {
+  constructor(private terminalService: TerminalService) {
+    super();
+  }
+
+  createTerminal = async (
+    req: TypedRequestBody<{
+      data: Omit<Terminal, 'createdAt' | 'id' | 'updatedAt'>;
+    }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+      const data = {
+        ...req.body.data,
+        companyID: companyID,
+      };
+
+      return await this.terminalService.createTerminal(data);
+    });
+  };
+
+  deleteTerminal = async (
+    req: TypedRequestBody<{ id: number }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+
+      return await this.terminalService.deleteTerminal(req.body.id, companyID);
+    });
+  };
+
+  listTerminals = async (
+    req: TypedRequestBody<Request>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      return await this.terminalService.listTerminals();
+    });
+  };
+
+  updateTerminal = async (
+    req: TypedRequestBody<{
+      data: Partial<Terminal>;
+      id: number;
+    }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+      const data = {
+        ...req.body.data,
+        companyID: companyID,
+      };
+
+      return await this.terminalService.updateTerminal(
+        req.body.id,
+        companyID,
+        data,
+      );
+    });
+  };
+}
