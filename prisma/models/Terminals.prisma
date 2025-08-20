@@ -1,16 +1,16 @@
 model Terminal {
-  id          Int       @id @default(autoincrement())
-  company     Company   @relation(fields: [companyID], references: [id])
-  companyID   Int       
-  name        String
-  address     String
-  city        String
-  province    String
-  postalCode  String    
-  managerID   Int?      
-  isActive    Boolean   @default(true)
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
+  id         Int      @id @default(autoincrement())
+  company    Company  @relation(fields: [companyID], references: [id])
+  companyID  Int
+  name       String
+  address    String
+  city       String
+  province   String
+  postalCode String
+  managerID  Int?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
-  vehicles    Vehicle[]
+  vehicles Vehicle[]
 }

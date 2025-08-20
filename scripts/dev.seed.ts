@@ -3,10 +3,6 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  // Clear existing data
-  // await prisma.role.deleteMany({});
-  // await prisma.user.deleteMany({});
-
   // Create development test user and roles and company
   const company = await prisma.company.create({
     data: {
@@ -24,42 +20,68 @@ async function main() {
     prisma.role.create({
       data: {
         id: 2,
-        name: 'Site Admin',
+        name: 'Admin',
       },
     }),
     prisma.role.create({
       data: {
         id: 3,
-        name: 'Driver',
+        name: 'Manager',
       },
     }),
     prisma.role.create({
       data: {
         id: 4,
-        name: 'Client Admin',
-      },
-    }),
-    prisma.role.create({
-      data: {
-        id: 5,
-        name: 'Client User',
+        name: 'Driver',
       },
     }),
   ]);
 
-  const hashedPassword = await bcrypt.hash('Password123!', 12);
-  const user = await prisma.user.create({
-    data: {
-      companyID: company.id,
-      email: 'superuser@superuser.com',
-      firstName: 'Super',
-      lastName: 'User',
-      passwordHash: hashedPassword,
-      roleID: 1,
-    },
-  });
+  const hashedPassword = await bcrypt.hash('12345678', 12);
+  const users = await Promise.all([
+    prisma.user.create({
+      data: {
+        companyID: company.id,
+        email: 'superAdmin@superAdmin.com',
+        firstName: 'Super',
+        lastName: 'User',
+        passwordHash: hashedPassword,
+        roleID: 1,
+      },
+    }),
+    prisma.user.create({
+      data: {
+        companyID: company.id,
+        email: 'admin@admin.com',
+        firstName: 'Admin',
+        lastName: 'User',
+        passwordHash: hashedPassword,
+        roleID: 2,
+      },
+    }),
+    prisma.user.create({
+      data: {
+        companyID: company.id,
+        email: 'manager@manager.com',
+        firstName: 'Manager',
+        lastName: 'User',
+        passwordHash: hashedPassword,
+        roleID: 3,
+      },
+    }),
+    prisma.user.create({
+      data: {
+        companyID: company.id,
+        email: 'driver@driver.com',
+        firstName: 'driver',
+        lastName: 'User',
+        passwordHash: hashedPassword,
+        roleID: 4,
+      },
+    }),
+  ]);
 
-  console.log('Development seed completed:', [user, roles]);
+  console.log('Development seed completed:', [users, roles, company]);
 }
 
 main()

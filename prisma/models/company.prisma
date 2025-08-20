@@ -1,11 +1,11 @@
 model Company {
-  id                  Int       @id @default(autoincrement())
-  name                String    @unique
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  users               User[]
-  terminals           Terminal[]
-  vehicles            Vehicle[]
-  vehicleTypes        VehicleType[]
+  users        User[]
+  terminals    Terminal[]
+  vehicles     Vehicle[]
+  vehicleTypes VehicleType[]
 }

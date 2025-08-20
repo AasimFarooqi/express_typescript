@@ -1,5 +1,6 @@
 import path from 'path';
 import pino, { Logger } from 'pino';
+import 'dotenv/config';
 
 const logger: Logger = pino(
   {
@@ -26,7 +27,7 @@ const logger: Logger = pino(
           }
         : undefined,
   },
-  process.env.NODE_ENV === 'development'
+  process.env.NODE_ENV !== 'development'
     ? pino.destination({
         dest: path.join(process.cwd(), 'logs', 'app.log'),
         mkdir: true,
