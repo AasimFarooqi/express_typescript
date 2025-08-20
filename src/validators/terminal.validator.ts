@@ -5,7 +5,6 @@ export const createTerminalSchema = z.object({
     data: z.object({
       address: z.string(),
       city: z.string(),
-      companyID: z.number(),
       isActive: z.boolean().optional(),
       managerID: z.number().optional(),
       name: z.string(),
@@ -20,7 +19,6 @@ export const updateTerminalSchema = z.object({
     data: z.object({
       address: z.string().optional(),
       city: z.string().optional(),
-      companyID: z.number().optional(),
       isActive: z.boolean().optional(),
       managerID: z.number().optional(),
       name: z.string().optional(),

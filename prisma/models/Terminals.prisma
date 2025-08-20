@@ -7,6 +7,7 @@ model Terminal {
   city       String
   province   String
   postalCode String
+  manager    User?    @relation(fields: [managerID], references: [id])
   managerID  Int?
   isActive   Boolean  @default(true)
   createdAt  DateTime @default(now())
