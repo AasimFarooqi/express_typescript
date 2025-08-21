@@ -3,7 +3,7 @@ import { BaseController } from '#controllers/base.controller.js';
 import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { NextFunction, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 export class UserController extends BaseController {
   constructor(private userService: UserService) {
@@ -11,23 +11,23 @@ export class UserController extends BaseController {
   }
 
   getUserById = async (
-    req: TypedRequestBody<{ id: number }>,
+    req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId && !req.user.userId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/User id not found',
           undefined,
           401,
         );
       }
 
       const companyID = req.user.companyId;
-      const userId = req.body.id;
+      const userId = req.user.userId;
 
       return await this.userService.getUserById(userId, companyID);
     });

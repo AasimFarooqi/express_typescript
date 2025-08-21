@@ -33,5 +33,10 @@ router.put(
   validateRequest(updateVehicleSchema),
   vehicleController.updateVehicle,
 );
+router.get(
+  '/get-vehicle/:vehicleId',
+  requireAuth,
+  vehicleController.getVehicleById,
+);
 
 export default router;

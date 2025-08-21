@@ -4,7 +4,7 @@ import { VehicleService } from '#services/vehicle.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { Vehicle } from '@prisma/client';
-import { NextFunction, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 export class VehicleController extends BaseController {
   constructor(private vehicleService: VehicleService) {
@@ -58,6 +58,29 @@ export class VehicleController extends BaseController {
       const companyID = req.user.companyId;
 
       return await this.vehicleService.deleteVehicle(req.body.id, companyID);
+    });
+  };
+
+  getVehicleById = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+      const vehicleId = Number(req.params.vehicleId);
+
+      return await this.vehicleService.getVehicleById(vehicleId, companyID);
     });
   };
 

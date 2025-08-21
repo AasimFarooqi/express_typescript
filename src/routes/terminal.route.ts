@@ -33,5 +33,10 @@ router.put(
   validateRequest(updateTerminalSchema),
   terminalController.updateTerminal,
 );
+router.get(
+  '/terminal/:terminalId',
+  requireAuth,
+  terminalController.getTerminalById,
+);
 
 export default router;

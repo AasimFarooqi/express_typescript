@@ -14,4 +14,5 @@ model Terminal {
   updatedAt  DateTime @updatedAt
 
   vehicles Vehicle[]
+  drivers  Driver[]
 }

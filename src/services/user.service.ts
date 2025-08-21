@@ -1,10 +1,38 @@
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, User } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 export class UserService {
+  async createUser(data: Omit<User, 'createdAt' | 'id' | 'updatedAt'>) {
+    return prisma.user.create({
+      data,
+      select: {
+        companyID: true,
+        createdAt: true,
+        email: true,
+        firstName: true,
+        id: true,
+        lastName: true,
+        roleID: true,
+        updatedAt: true,
+      },
+    });
+  }
+
+  async deleteUser(id: number, companyID: number) {
+    return prisma.user.delete({
+      select: {
+        email: true,
+        firstName: true,
+        id: true,
+        lastName: true,
+      },
+      where: { companyID, id },
+    });
+  }
+
   async getUserById(id: number, companyID: number) {
     const user = await prisma.user.findFirst({
       select: {
@@ -46,16 +74,27 @@ export class UserService {
     return user;
   }
 
-  async updateUser(
-    id: number,
-    companyID: number,
-    data: Partial<{
-      tokenVersion: number;
-    }>,
-  ) {
+  async listUsers(companyID: number) {
+    return prisma.user.findMany({
+      select: {
+        companyID: true,
+        createdAt: true,
+        email: true,
+        firstName: true,
+        id: true,
+        lastName: true,
+        roleID: true,
+        updatedAt: true,
+      },
+      where: { companyID },
+    });
+  }
+
+  async updateUser(id: number, companyID: number, data: Partial<User>) {
     return prisma.user.update({
       data,
       select: {
+        companyID: true,
         createdAt: true,
         email: true,
         firstName: true,

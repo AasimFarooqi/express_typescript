@@ -4,7 +4,7 @@ import { TerminalService } from '#services/terminal.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { Terminal } from '@prisma/client';
-import { NextFunction, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 export class TerminalController extends BaseController {
   constructor(private terminalService: TerminalService) {
@@ -58,6 +58,29 @@ export class TerminalController extends BaseController {
       const companyID = req.user.companyId;
 
       return await this.terminalService.deleteTerminal(req.body.id, companyID);
+    });
+  };
+
+  getTerminalById = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyID = req.user.companyId;
+      const terminalId = Number(req.params.terminalId);
+
+      return await this.terminalService.getTerminalById(terminalId, companyID);
     });
   };
 

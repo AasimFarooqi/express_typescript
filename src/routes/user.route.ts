@@ -3,10 +3,7 @@ import { requireAuth } from '#middleware/authMiddleware.js';
 import { cache } from '#middleware/cacheMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
 import { UserService } from '#services/user.service.js';
-import {
-  getUserByIdSchema,
-  updateUserSchema,
-} from '#validators/user.validator.js';
+import { updateUserSchema } from '#validators/user.validator.js';
 import { Router } from 'express';
 
 const router = Router();
@@ -17,7 +14,6 @@ const userController = new UserController(userService);
 router.post(
   '/get-user',
   requireAuth,
-  validateRequest(getUserByIdSchema),
   cache({ duration: 300 }),
   userController.getUserById,
 );
