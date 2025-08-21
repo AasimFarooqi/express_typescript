@@ -113,6 +113,14 @@ export class AuthService {
       secure: process.env.NODE_ENV === 'production',
     });
 
+    res.cookie('abc', 'hdf', {
+      httpOnly: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+      path: '/',
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+    });
+
     return {
       user: {
         companyID: user.companyID,
