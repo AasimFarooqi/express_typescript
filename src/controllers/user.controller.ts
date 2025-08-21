@@ -35,6 +35,7 @@ export class UserController extends BaseController {
 
   updateUser = async (
     req: TypedRequestBody<{
+      _method: string;
       data: Partial<{
         tokenVersion: number;
       }>;

@@ -27,10 +27,8 @@ export const requireAuth = async (
 
     if (userAgent === 'web') {
       await webAuth(req, res, next);
-      console.log('this');
     } else if (userAgent === 'mobile') {
       mobileAuth(req, next);
-      console.log('that');
     } else {
       throw new AppError(
         ErrorCode.BAD_REQUEST,
@@ -47,7 +45,6 @@ export const requireAuth = async (
 
 const webAuth = async (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies.accessToken as string;
-  console.log(token, 'Token found');
   if (!token) {
     logger.warn({
       context: 'AuthMiddleware.requireAuth',
@@ -117,8 +114,6 @@ const refreshWebAuth = async (
       decoded.roleId,
       decoded.tVersion,
       res,
-      req,
-      decoded.companyId,
     );
     const methodsWithBody = ['POST', 'PUT', 'DELETE', 'PATCH'];
 
@@ -233,8 +228,6 @@ const generateNewAccessAndRefresh = (
   roleId: number,
   tVersion: number,
   res: Response,
-  req: Request,
-  companyId: number,
 ) => {
   if (tokenValid) {
     const accessToken = generateAccessToken(userId, roleId);
@@ -255,12 +248,6 @@ const generateNewAccessAndRefresh = (
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
     });
-
-    req.user = {
-      companyId: companyId,
-      roleId: roleId,
-      userId: userId,
-    };
   } else {
     throw new AppError(
       ErrorCode.INVALID_TOKEN,
@@ -302,6 +289,7 @@ export const requireRole = (roles: number[]) => {
           context: 'AuthMiddleware.requireRole',
           message: 'Insufficient permissions',
           requiredRoles: roles,
+          userCompany: req.user.companyId,
           userId: req.user.userId,
           userRole: req.user.roleId,
         });

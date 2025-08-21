@@ -40,7 +40,7 @@ export class VehicleController extends BaseController {
   };
 
   deleteVehicle = async (
-    req: TypedRequestBody<{ id: number }>,
+    req: TypedRequestBody<{ _method: string; id: number }>,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -73,6 +73,7 @@ export class VehicleController extends BaseController {
 
   updateVehicle = async (
     req: TypedRequestBody<{
+      _method: string;
       data: Partial<Vehicle>;
       id: number;
     }>,

@@ -1,6 +1,5 @@
-import logger from '#config/logger.js';
 import { errorResponse } from '#utils/apiResponse.js';
-import { AppError } from '#utils/appError.js';
+import { ErrorHandler } from '#utils/errorHandler.js';
 import { NextFunction, Request, Response } from 'express';
 
 export const errorHandler = (
@@ -10,16 +9,6 @@ export const errorHandler = (
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _next: NextFunction,
 ): void => {
-  logger.error({
-    context: 'ErrorHandler',
-    message: error.message,
-    stack: error.stack,
-  });
-
-  if (error instanceof AppError) {
-    errorResponse(res, error.message, error.statusCode);
-    return;
-  }
-
-  errorResponse(res, 'Internal server error', 500);
+  const appError = ErrorHandler(error, 'ErrorHandler');
+  errorResponse(res, appError.message, appError.statusCode);
 };

@@ -40,7 +40,7 @@ export class TerminalController extends BaseController {
   };
 
   deleteTerminal = async (
-    req: TypedRequestBody<{ id: number }>,
+    req: TypedRequestBody<{ _method: string; id: number }>,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -73,6 +73,7 @@ export class TerminalController extends BaseController {
 
   updateTerminal = async (
     req: TypedRequestBody<{
+      _method: string;
       data: Partial<Terminal>;
       id: number;
     }>,
