@@ -72,6 +72,7 @@ export class AuthService {
         accessToken: accessToken,
         refreshToken: refreshToken,
         user: {
+          companyID: user.companyID,
           email: user.email,
           firstName: user.firstName,
           id: user.id,
@@ -94,7 +95,7 @@ export class AuthService {
     res: Response,
     accessToken: string,
     refreshToken: string,
-    user: Partial<User>,
+    user: User,
   ) {
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -114,6 +115,7 @@ export class AuthService {
 
     return {
       user: {
+        companyID: user.companyID,
         email: user.email,
         firstName: user.firstName,
         id: user.id,

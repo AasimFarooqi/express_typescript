@@ -12,7 +12,7 @@ export interface RefreshPayload {
 }
 
 export interface User {
-  companyId: number;
+  companyID: number;
   email: string;
   firstName: string;
   id: number;

@@ -8,11 +8,24 @@ export class UserService {
   async getUserById(id: number, companyID: number) {
     const user = await prisma.user.findFirst({
       select: {
+        company: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        companyID: true,
         createdAt: true,
         email: true,
         firstName: true,
         id: true,
         lastName: true,
+        role: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
         roleID: true,
         tokenVersion: true,
         updatedAt: true,

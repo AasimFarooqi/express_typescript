@@ -34,9 +34,7 @@ const setupMiddleware = (app: express.Application) => {
   // Data json and form with override method
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
-  app.use(
-    methodOverride('_method'),
-  ); /* To do actual implementation if needed */
+  app.use(methodOverride('_method'));
   app.use(cookieParser());
 
   // Monitoring
