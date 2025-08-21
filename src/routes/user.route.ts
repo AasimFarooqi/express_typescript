@@ -11,7 +11,7 @@ const router = Router();
 const userService = new UserService();
 const userController = new UserController(userService);
 
-router.post(
+router.get(
   '/get-user',
   requireAuth,
   cache({ duration: 300 }),
