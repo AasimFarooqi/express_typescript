@@ -48,14 +48,14 @@ export class AuthService {
 
     const accessToken = this.generateAccessToken(
       user.id,
-      user.roleID,
-      user.companyID,
+      user.roleId,
+      user.companyId,
     );
     const refreshToken = this.generateRefreshToken(
       user.id,
-      user.roleID,
+      user.roleId,
       incrementTokenVersion,
-      user.companyID,
+      user.companyId,
     );
 
     await prisma.user.update({
@@ -72,12 +72,12 @@ export class AuthService {
         accessToken: accessToken,
         refreshToken: refreshToken,
         user: {
-          companyID: user.companyID,
+          companyId: user.companyId,
           email: user.email,
           firstName: user.firstName,
           id: user.id,
           lastName: user.lastName,
-          roleId: user.roleID,
+          roleId: user.roleId,
         },
       };
     }
@@ -115,12 +115,12 @@ export class AuthService {
 
     return {
       user: {
-        companyID: user.companyID,
+        companyId: user.companyId,
         email: user.email,
         firstName: user.firstName,
         id: user.id,
         lastName: user.lastName,
-        roleId: user.roleID,
+        roleId: user.roleId,
       },
     };
   }

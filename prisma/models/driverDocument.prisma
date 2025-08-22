@@ -1,9 +1,9 @@
 model DriverDocument {
     id           Int       @id @default(autoincrement())
-    company      Company   @relation(fields: [companyID], references: [id])
-    companyID    Int
-    driver       Driver    @relation(fields: [driverID], references: [id])
-    driverID     Int
+    company      Company   @relation(fields: [companyId], references: [id])
+    companyId    Int
+    driver       Driver    @relation(fields: [driverId], references: [id])
+    driverId     Int
     documentType String?
     filePath     String
     issueDate    DateTime?

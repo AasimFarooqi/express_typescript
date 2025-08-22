@@ -1,9 +1,9 @@
 model User {
   id           Int       @id @default(autoincrement())
-  company      Company   @relation(fields: [companyID], references: [id])
-  companyID    Int
-  role         Role      @relation(fields: [roleID], references: [id])
-  roleID       Int
+  company      Company   @relation(fields: [companyId], references: [id])
+  companyId    Int
+  role         Role      @relation(fields: [roleId], references: [id])
+  roleId       Int
   image        String?
   email        String    @unique
   passwordHash String

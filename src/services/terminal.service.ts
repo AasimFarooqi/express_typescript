@@ -11,11 +11,11 @@ export class TerminalService {
       select: {
         address: true,
         city: true,
-        companyID: true,
+        companyId: true,
         createdAt: true,
         id: true,
         isActive: true,
-        managerID: true,
+        managerId: true,
         name: true,
         postalCode: true,
         province: true,
@@ -24,18 +24,18 @@ export class TerminalService {
     });
   }
 
-  async deleteTerminal(id: number, companyID: number) {
+  async deleteTerminal(id: number, companyId: number) {
     return await prisma.terminal.delete({
       select: {
         address: true,
         id: true,
         name: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 
-  async getTerminalById(id: number, companyID: number) {
+  async getTerminalById(id: number, companyId: number) {
     const terminal = await prisma.terminal.findFirst({
       select: {
         address: true,
@@ -46,17 +46,17 @@ export class TerminalService {
             name: true,
           },
         },
-        companyID: true,
+        companyId: true,
         createdAt: true,
         id: true,
         isActive: true,
-        managerID: true,
+        managerId: true,
         name: true,
         postalCode: true,
         province: true,
         updatedAt: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
 
     if (!terminal) {
@@ -77,7 +77,7 @@ export class TerminalService {
       select: {
         address: true,
         city: true,
-        companyID: true,
+        companyId: true,
         id: true,
         isActive: true,
         name: true,
@@ -87,23 +87,23 @@ export class TerminalService {
     });
   }
 
-  async updateTerminal(id: number, companyID: number, data: Partial<Terminal>) {
+  async updateTerminal(id: number, companyId: number, data: Partial<Terminal>) {
     return await prisma.terminal.update({
       data,
       select: {
         address: true,
         city: true,
-        companyID: true,
+        companyId: true,
         createdAt: true,
         id: true,
         isActive: true,
-        managerID: true,
+        managerId: true,
         name: true,
         postalCode: true,
         province: true,
         updatedAt: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 }

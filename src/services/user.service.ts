@@ -9,19 +9,19 @@ export class UserService {
     return await prisma.user.create({
       data,
       select: {
-        companyID: true,
+        companyId: true,
         createdAt: true,
         email: true,
         firstName: true,
         id: true,
         lastName: true,
-        roleID: true,
+        roleId: true,
         updatedAt: true,
       },
     });
   }
 
-  async deleteUser(id: number, companyID: number) {
+  async deleteUser(id: number, companyId: number) {
     return await prisma.user.delete({
       select: {
         email: true,
@@ -29,11 +29,11 @@ export class UserService {
         id: true,
         lastName: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 
-  async getUserById(id: number, companyID: number, roleID: number) {
+  async getUserById(id: number, companyId: number, roleId: number) {
     const user = await prisma.user.findFirst({
       select: {
         company: {
@@ -42,7 +42,7 @@ export class UserService {
             name: true,
           },
         },
-        companyID: true,
+        companyId: true,
         createdAt: true,
         email: true,
         firstName: true,
@@ -54,11 +54,11 @@ export class UserService {
             name: true,
           },
         },
-        roleID: true,
+        roleId: true,
         tokenVersion: true,
         updatedAt: true,
       },
-      where: { companyID, id, roleID },
+      where: { companyId, id, roleId },
     });
 
     if (!user) {
@@ -74,36 +74,36 @@ export class UserService {
     return user;
   }
 
-  async listUsers(companyID: number, roleID: number) {
+  async listUsers(companyId: number, roleId: number) {
     return await prisma.user.findMany({
       select: {
-        companyID: true,
+        companyId: true,
         createdAt: true,
         email: true,
         firstName: true,
         id: true,
         lastName: true,
-        roleID: true,
+        roleId: true,
         updatedAt: true,
       },
-      where: { companyID, roleID },
+      where: { companyId, roleId },
     });
   }
 
-  async updateUser(id: number, companyID: number, data: Partial<User>) {
+  async updateUser(id: number, companyId: number, data: Partial<User>) {
     return await prisma.user.update({
       data,
       select: {
-        companyID: true,
+        companyId: true,
         createdAt: true,
         email: true,
         firstName: true,
         id: true,
         lastName: true,
-        roleID: true,
+        roleId: true,
         updatedAt: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 }

@@ -41,42 +41,42 @@ async function main() {
   const users = await Promise.all([
     prisma.user.create({
       data: {
-        companyID: company.id,
+        companyId: company.id,
         email: 'superAdmin@superAdmin.com',
         firstName: 'Super',
         lastName: 'User',
         passwordHash: hashedPassword,
-        roleID: 1,
+        roleId: 1,
       },
     }),
     prisma.user.create({
       data: {
-        companyID: company.id,
+        companyId: company.id,
         email: 'admin@admin.com',
         firstName: 'Admin',
         lastName: 'User',
         passwordHash: hashedPassword,
-        roleID: 2,
+        roleId: 2,
       },
     }),
     prisma.user.create({
       data: {
-        companyID: company.id,
+        companyId: company.id,
         email: 'manager@manager.com',
         firstName: 'Manager',
         lastName: 'User',
         passwordHash: hashedPassword,
-        roleID: 3,
+        roleId: 3,
       },
     }),
     prisma.user.create({
       data: {
-        companyID: company.id,
+        companyId: company.id,
         email: 'driver@driver.com',
         firstName: 'driver',
         lastName: 'User',
         passwordHash: hashedPassword,
-        roleID: 4,
+        roleId: 4,
       },
     }),
   ]);

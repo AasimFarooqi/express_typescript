@@ -1,11 +1,11 @@
 model VehicleAssignment {
     id               Int       @id @default(autoincrement())
-    company          Company   @relation(fields: [companyID], references: [id])
-    companyID        Int
-    vehicle          Vehicle   @relation(fields: [vehicleID], references: [id])
-    vehicleID        Int
-    driver           Driver    @relation(fields: [driverID], references: [id])
-    driverID         Int
+    company          Company   @relation(fields: [companyId], references: [id])
+    companyId        Int
+    vehicle          Vehicle   @relation(fields: [vehicleId], references: [id])
+    vehicleId        Int
+    driver           Driver    @relation(fields: [driverId], references: [id])
+    driverId         Int
     assigner         User      @relation("Assigner", fields: [assignedBy], references: [id])
     assignedBy       Int
     assignmentDate   DateTime  @default(now())

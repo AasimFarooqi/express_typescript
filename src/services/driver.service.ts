@@ -23,7 +23,7 @@ export class DriverService {
     });
   }
 
-  async deleteDriver(id: number, companyID: number) {
+  async deleteDriver(id: number, companyId: number) {
     return await prisma.driver.delete({
       select: {
         id: true,
@@ -34,11 +34,11 @@ export class DriverService {
           },
         },
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 
-  async getDriverById(id: number, companyID: number) {
+  async getDriverById(id: number, companyId: number) {
     const driver = await prisma.driver.findFirst({
       select: {
         createdAt: true,
@@ -52,7 +52,7 @@ export class DriverService {
           },
         },
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
 
     if (!driver) {
@@ -68,7 +68,7 @@ export class DriverService {
     return driver;
   }
 
-  async listDrivers(companyID: number) {
+  async listDrivers(companyId: number) {
     return await prisma.driver.findMany({
       select: {
         createdAt: true,
@@ -82,11 +82,11 @@ export class DriverService {
           },
         },
       },
-      where: { companyID },
+      where: { companyId },
     });
   }
 
-  async updateDriver(id: number, companyID: number, data: Partial<Driver>) {
+  async updateDriver(id: number, companyId: number, data: Partial<Driver>) {
     return await prisma.driver.update({
       data,
       select: {
@@ -101,7 +101,7 @@ export class DriverService {
           },
         },
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 }

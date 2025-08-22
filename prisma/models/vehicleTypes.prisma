@@ -1,7 +1,7 @@
 model VehicleType {
   id             Int      @id @default(autoincrement())
-  company        Company  @relation(fields: [companyID], references: [id])
-  companyID      Int
+  company        Company  @relation(fields: [companyId], references: [id])
+  companyId      Int
   name           String
   description    String?
   capacityKg     Float?

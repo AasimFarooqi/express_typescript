@@ -9,7 +9,7 @@ export class VehicleService {
     return await prisma.vehicle.create({
       data,
       select: {
-        companyID: true,
+        companyId: true,
         createdAt: true,
         currentOdometer: true,
         currentStatus: true,
@@ -26,8 +26,8 @@ export class VehicleService {
         purchaseDate: true,
         purchasePrice: true,
         registrationExpiry: true,
-        terminalID: true,
-        typeID: true,
+        terminalId: true,
+        typeId: true,
         updatedAt: true,
         vin: true,
         year: true,
@@ -35,18 +35,18 @@ export class VehicleService {
     });
   }
 
-  async deleteVehicle(id: number, companyID: number) {
+  async deleteVehicle(id: number, companyId: number) {
     return await prisma.vehicle.delete({
       select: {
         id: true,
         licensePlate: true,
         vin: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 
-  async getVehicleById(id: number, companyID: number) {
+  async getVehicleById(id: number, companyId: number) {
     const vehicle = await prisma.vehicle.findFirst({
       select: {
         company: {
@@ -55,7 +55,7 @@ export class VehicleService {
             name: true,
           },
         },
-        companyID: true,
+        companyId: true,
         createdAt: true,
         currentOdometer: true,
         currentStatus: true,
@@ -72,13 +72,13 @@ export class VehicleService {
         purchaseDate: true,
         purchasePrice: true,
         registrationExpiry: true,
-        terminalID: true,
-        typeID: true,
+        terminalId: true,
+        typeId: true,
         updatedAt: true,
         vin: true,
         year: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
 
     if (!vehicle) {
@@ -97,7 +97,7 @@ export class VehicleService {
   async listVehicles() {
     return await prisma.vehicle.findMany({
       select: {
-        companyID: true,
+        companyId: true,
         createdAt: true,
         currentOdometer: true,
         currentStatus: true,
@@ -114,8 +114,8 @@ export class VehicleService {
         purchaseDate: true,
         purchasePrice: true,
         registrationExpiry: true,
-        terminalID: true,
-        typeID: true,
+        terminalId: true,
+        typeId: true,
         updatedAt: true,
         vin: true,
         year: true,
@@ -123,11 +123,11 @@ export class VehicleService {
     });
   }
 
-  async updateVehicle(id: number, companyID: number, data: Partial<Vehicle>) {
+  async updateVehicle(id: number, companyId: number, data: Partial<Vehicle>) {
     return await prisma.vehicle.update({
       data,
       select: {
-        companyID: true,
+        companyId: true,
         createdAt: true,
         currentOdometer: true,
         currentStatus: true,
@@ -144,13 +144,13 @@ export class VehicleService {
         purchaseDate: true,
         purchasePrice: true,
         registrationExpiry: true,
-        terminalID: true,
-        typeID: true,
+        terminalId: true,
+        typeId: true,
         updatedAt: true,
         vin: true,
         year: true,
       },
-      where: { companyID, id },
+      where: { companyId, id },
     });
   }
 }

@@ -52,12 +52,12 @@ async function main() {
     const hashedPassword = await bcrypt.hash('Password123!', 12);
     const user = prisma.user.create({
       data: {
-        companyID: company.id,
+        companyId: company.id,
         email: 'superuser@superuser.com',
         firstName: 'Super',
         lastName: 'User',
         passwordHash: hashedPassword,
-        roleID: 1,
+        roleId: 1,
       },
     });
 
