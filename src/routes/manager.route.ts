@@ -36,7 +36,7 @@ router.put(
   managerController.updateManager,
 );
 router.get(
-  '/get-manager/:managerId',
+  '/get-manager/:roleId/:managerId',
   requireAuth,
   managerController.getManagerById,
 );

@@ -50,13 +50,13 @@ export class ManagerController extends BaseController {
       delete req.body.data.password;
 
       const companyID = req.user.companyId;
-      const dataToPass = {
+      const data = {
         ...req.body.data,
         companyID: companyID,
         passwordHash: hashedPassword,
       };
 
-      return await this.userService.createUser(dataToPass);
+      return await this.userService.createUser(data);
     });
   };
 
@@ -101,8 +101,9 @@ export class ManagerController extends BaseController {
 
       const companyID = req.user.companyId;
       const managerId = Number(req.params.managerId);
+      const roleId = Number(req.params.roleId);
 
-      return await this.userService.getUserById(managerId, companyID);
+      return await this.userService.getUserById(managerId, companyID, roleId);
     });
   };
 

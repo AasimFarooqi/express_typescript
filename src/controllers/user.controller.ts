@@ -17,20 +17,21 @@ export class UserController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.user.userId) {
+      if (!req.user.companyId && !req.user.userId && !req.user.roleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/User id not found',
+          'You are not authorized',
           undefined,
           401,
         );
       }
 
       const companyID = req.user.companyId;
-      const userId = req.user.userId;
+      const userID = req.user.userId;
+      const roleID = req.user.roleId;
 
-      return await this.userService.getUserById(userId, companyID);
+      return await this.userService.getUserById(userID, companyID, roleID);
     });
   };
 

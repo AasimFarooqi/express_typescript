@@ -106,6 +106,7 @@ const refreshWebAuth = async (
       decoded.userId,
       decoded.tVersion,
       decoded.companyId,
+      decoded.roleId,
     );
 
     generateNewAccessAndRefresh(
@@ -195,11 +196,16 @@ const checkTokenVersion = async (
   id: number,
   tVersion: number,
   companyID: number,
+  roleID: number,
 ) => {
   try {
     let tokenValid: boolean | null = null;
     const userServiceInstance = new UserService();
-    const returnedUser = await userServiceInstance.getUserById(id, companyID);
+    const returnedUser = await userServiceInstance.getUserById(
+      id,
+      companyID,
+      roleID,
+    );
 
     if (returnedUser.tokenVersion !== tVersion) {
       tokenValid = false;
