@@ -19,14 +19,18 @@ router.post(
   validateRequest(createUserSchema),
   managerController.createManager,
 );
-router.get('/list-manager', requireAuth, managerController.listManagers);
+router.get(
+  '/list-manager/:roleId',
+  requireAuth,
+  managerController.listManagers,
+);
 router.delete(
   '/delete-manager/:managerId',
   requireAuth,
   managerController.deleteManager,
 );
 router.put(
-  '/update-manager',
+  '/update-manager/:roleId',
   requireAuth,
   validateRequest(updateUserSchema),
   managerController.updateManager,

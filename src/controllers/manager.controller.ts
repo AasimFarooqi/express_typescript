@@ -4,6 +4,7 @@ import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { User } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 import { NextFunction, Request, Response } from 'express';
 
 export class ManagerController extends BaseController {
@@ -13,7 +14,7 @@ export class ManagerController extends BaseController {
 
   createManager = async (
     req: TypedRequestBody<{
-      data: Omit<User, 'createdAt' | 'id' | 'updatedAt'>;
+      data: Omit<User, 'createdAt' | 'id' | 'passwordHash' | 'updatedAt'>;
     }>,
     res: Response,
     next: NextFunction,
@@ -29,13 +30,33 @@ export class ManagerController extends BaseController {
         );
       }
 
+      const hashedPassword = await bcrypt.hash(
+        //@ts-expect-error for password if password not in body.data and not a string
+        req.body.data.password as string,
+        12,
+      );
+
+      if (!hashedPassword) {
+        throw new AppError(
+          ErrorCode.MISSING_REQUIRED_FIELD,
+          true,
+          'Password not found',
+          undefined,
+          422,
+        );
+      }
+
+      //@ts-expect-error for password if password not in body.data
+      delete req.body.data.password;
+
       const companyID = req.user.companyId;
-      const data = {
+      const dataToPass = {
         ...req.body.data,
         companyID: companyID,
+        passwordHash: hashedPassword,
       };
 
-      return await this.userService.createUser(data);
+      return await this.userService.createUser(dataToPass);
     });
   };
 
@@ -102,7 +123,8 @@ export class ManagerController extends BaseController {
       }
 
       const companyID = req.user.companyId;
-      return await this.userService.listUsers(companyID);
+      const roleID = Number(req.params.roleId);
+      return await this.userService.listUsers(companyID, roleID);
     });
   };
 
