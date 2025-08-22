@@ -243,7 +243,7 @@ const generateNewAccessAndRefresh = (
       httpOnly: true,
       maxAge: 15 * 60 * 1000, // 15 min in milliseconds
       path: '/',
-      sameSite: 'none',
+      sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
     });
 
@@ -251,7 +251,7 @@ const generateNewAccessAndRefresh = (
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
       path: '/',
-      sameSite: 'none',
+      sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
     });
   } else {
