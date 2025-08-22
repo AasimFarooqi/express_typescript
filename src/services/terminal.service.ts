@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 
 export class TerminalService {
   async createTerminal(data: Omit<Terminal, 'createdAt' | 'id' | 'updatedAt'>) {
-    return prisma.terminal.create({
+    return await prisma.terminal.create({
       data,
       select: {
         address: true,
@@ -25,7 +25,7 @@ export class TerminalService {
   }
 
   async deleteTerminal(id: number, companyID: number) {
-    return prisma.terminal.delete({
+    return await prisma.terminal.delete({
       select: {
         address: true,
         id: true,
@@ -73,7 +73,7 @@ export class TerminalService {
   }
 
   async listTerminals() {
-    return prisma.terminal.findMany({
+    return await prisma.terminal.findMany({
       select: {
         address: true,
         city: true,
@@ -88,7 +88,7 @@ export class TerminalService {
   }
 
   async updateTerminal(id: number, companyID: number, data: Partial<Terminal>) {
-    return prisma.terminal.update({
+    return await prisma.terminal.update({
       data,
       select: {
         address: true,

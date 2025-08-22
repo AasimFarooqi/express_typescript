@@ -1,6 +1,5 @@
 import { errorHandler } from '#middleware/errorHandler.js';
 import { loggingMiddleware } from '#middleware/loggingMiddleware.js';
-// import userRoutes from '@/routes/user.routes';
 import { notFoundHandler } from '#middleware/notFound.js';
 import { compressionMiddleware } from '#middleware/performanceMiddleware.js';
 import { apiLimiter } from '#middleware/rateLimiter.js';
@@ -8,6 +7,7 @@ import { authLimiter } from '#middleware/rateLimiter.js';
 import { requestId } from '#middleware/requestId.js';
 import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
+import managerRoutes from '#routes/manager.route.js';
 import terminalRoutes from '#routes/terminal.route.js';
 import userRoutes from '#routes/user.route.js';
 import vehicleRoutes from '#routes/vehicle.route.js';
@@ -16,7 +16,6 @@ import cors from 'cors';
 import express from 'express';
 import { ErrorRequestHandler } from 'express';
 import 'dotenv/config';
-import methodOverride from 'method-override';
 
 const app = express();
 
@@ -31,10 +30,8 @@ const setupMiddleware = (app: express.Application) => {
   // Performance
   app.use(compressionMiddleware);
 
-  // Data json and form with override method
+  // Data json and cookie parser
   app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
-  app.use(methodOverride('_method'));
   app.use(cookieParser());
 
   // Monitoring
@@ -66,6 +63,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/vehicle', vehicleRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/terminal', terminalRoutes);
+app.use('/api/manager', managerRoutes);
 
 // Add this as the last middleware (before error handler)
 app.use(notFoundHandler);

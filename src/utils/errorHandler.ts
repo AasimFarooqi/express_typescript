@@ -81,6 +81,14 @@ export function handlePrismaError(
         undefined,
         409,
       );
+    case 'P2003':
+      return new AppError(
+        ErrorCode.CONFLICT,
+        true,
+        'Resource cannot be deleted',
+        undefined,
+        409,
+      );
     case 'P2025':
       return new AppError(
         ErrorCode.NOT_FOUND,

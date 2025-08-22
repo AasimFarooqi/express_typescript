@@ -40,24 +40,25 @@ export class TerminalController extends BaseController {
   };
 
   deleteTerminal = async (
-    req: TypedRequestBody<{ _method: string; id: number }>,
+    req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId && !req.params.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/Terminal id not found',
           undefined,
           401,
         );
       }
 
       const companyID = req.user.companyId;
+      const terminalId = Number(req.params.terminalId);
 
-      return await this.terminalService.deleteTerminal(req.body.id, companyID);
+      return await this.terminalService.deleteTerminal(terminalId, companyID);
     });
   };
 
@@ -67,11 +68,11 @@ export class TerminalController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId && !req.params.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/Terminal id not found',
           undefined,
           401,
         );
@@ -96,7 +97,6 @@ export class TerminalController extends BaseController {
 
   updateTerminal = async (
     req: TypedRequestBody<{
-      _method: string;
       data: Partial<Terminal>;
       id: number;
     }>,

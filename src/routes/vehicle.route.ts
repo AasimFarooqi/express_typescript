@@ -4,7 +4,6 @@ import { validateRequest } from '#middleware/validateRequest.js';
 import { VehicleService } from '#services/vehicle.service.js';
 import {
   createVehicleSchema,
-  deleteVehicleSchema,
   updateVehicleSchema,
 } from '#validators/vehicle.validator.js';
 import { Router } from 'express';
@@ -22,9 +21,8 @@ router.post(
 );
 router.get('/list-vehicle', requireAuth, vehicleController.listVehicles);
 router.delete(
-  '/delete-vehicle',
+  '/delete-vehicle/:vehicleId',
   requireAuth,
-  validateRequest(deleteVehicleSchema),
   vehicleController.deleteVehicle,
 );
 router.put(

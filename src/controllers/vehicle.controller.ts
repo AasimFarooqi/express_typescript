@@ -40,24 +40,25 @@ export class VehicleController extends BaseController {
   };
 
   deleteVehicle = async (
-    req: TypedRequestBody<{ _method: string; id: number }>,
+    req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId && !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/Vehicle id not found',
           undefined,
           401,
         );
       }
 
       const companyID = req.user.companyId;
+      const vehicleId = Number(req.params.vehicleId);
 
-      return await this.vehicleService.deleteVehicle(req.body.id, companyID);
+      return await this.vehicleService.deleteVehicle(vehicleId, companyID);
     });
   };
 
@@ -67,11 +68,11 @@ export class VehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId && !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/Vehicle id not found',
           undefined,
           401,
         );
@@ -96,7 +97,6 @@ export class VehicleController extends BaseController {
 
   updateVehicle = async (
     req: TypedRequestBody<{
-      _method: string;
       data: Partial<Vehicle>;
       id: number;
     }>,

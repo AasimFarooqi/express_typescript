@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 
 export class VehicleService {
   async createVehicle(data: Omit<Vehicle, 'createdAt' | 'id' | 'updatedAt'>) {
-    return prisma.vehicle.create({
+    return await prisma.vehicle.create({
       data,
       select: {
         companyID: true,
@@ -36,7 +36,7 @@ export class VehicleService {
   }
 
   async deleteVehicle(id: number, companyID: number) {
-    return prisma.vehicle.delete({
+    return await prisma.vehicle.delete({
       select: {
         id: true,
         licensePlate: true,
@@ -95,7 +95,7 @@ export class VehicleService {
   }
 
   async listVehicles() {
-    return prisma.vehicle.findMany({
+    return await prisma.vehicle.findMany({
       select: {
         companyID: true,
         createdAt: true,
@@ -124,7 +124,7 @@ export class VehicleService {
   }
 
   async updateVehicle(id: number, companyID: number, data: Partial<Vehicle>) {
-    return prisma.vehicle.update({
+    return await prisma.vehicle.update({
       data,
       select: {
         companyID: true,

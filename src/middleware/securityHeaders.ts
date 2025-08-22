@@ -11,7 +11,7 @@ export const setupSecurityHeaders = (app: Express) => {
       // Content Security Policy (CSP) - Controls which resources can be loaded
       contentSecurityPolicy: {
         directives: {
-          connectSrc: ["'self'", process.env.FRONTEND_URL ?? ''], // Allow API calls to same origin and frontend
+          connectSrc: ["'self'"], // Allow API calls to same origin
           defaultSrc: ["'self'"], // Only allow resources from same origin
           fontSrc: ["'self'", 'https:', 'data:'], // Allow fonts from same origin, HTTPS, and data URIs
           formAction: ["'self'"], // Only allow forms to submit to same origin
@@ -48,7 +48,6 @@ export const setupSecurityHeaders = (app: Express) => {
       originAgentCluster: true, // Improve performance isolation
       permittedCrossDomainPolicies: { permittedPolicies: 'none' }, // Restrict Adobe Flash and PDFs
       referrerPolicy: { policy: 'no-referrer' }, // Control referrer information
-      xssFilter: true, // Enable XSS filtering
     }),
   );
 
@@ -59,23 +58,6 @@ export const setupSecurityHeaders = (app: Express) => {
       'Permissions-Policy',
       'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
     );
-    res.setHeader('X-Content-Type-Options', 'nosniff'); // Prevent MIME type sniffing
-    res.setHeader('X-Frame-Options', 'DENY'); // Prevent clickjacking
-    res.setHeader('X-XSS-Protection', '1; mode=block'); // Enable XSS protection
     next();
   });
-
-  // Production-specific CORS configuration
-  if (process.env.NODE_ENV === 'production') {
-    app.use((req, res, next) => {
-      const allowedOrigins = [process.env.FRONTEND_URL]; // Whitelist of allowed origins
-      const origin = req.headers.origin;
-
-      // Only allow requests from whitelisted origins
-      if (origin && allowedOrigins.includes(origin)) {
-        res.setHeader('Access-Control-Allow-Origin', origin);
-      }
-      next();
-    });
-  }
 };

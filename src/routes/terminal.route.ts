@@ -4,7 +4,6 @@ import { validateRequest } from '#middleware/validateRequest.js';
 import { TerminalService } from '#services/terminal.service.js';
 import {
   createTerminalSchema,
-  deleteTerminalSchema,
   updateTerminalSchema,
 } from '#validators/terminal.validator.js';
 import { Router } from 'express';
@@ -22,9 +21,8 @@ router.post(
 );
 router.get('/list-terminal', requireAuth, terminalController.listTerminals);
 router.delete(
-  '/delete-terminal',
+  '/delete-terminal/:terminalId',
   requireAuth,
-  validateRequest(deleteTerminalSchema),
   terminalController.deleteTerminal,
 );
 router.put(
@@ -34,7 +32,7 @@ router.put(
   terminalController.updateTerminal,
 );
 router.get(
-  '/terminal/:terminalId',
+  '/get-terminal/:terminalId',
   requireAuth,
   terminalController.getTerminalById,
 );

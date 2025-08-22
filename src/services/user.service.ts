@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 
 export class UserService {
   async createUser(data: Omit<User, 'createdAt' | 'id' | 'updatedAt'>) {
-    return prisma.user.create({
+    return await prisma.user.create({
       data,
       select: {
         companyID: true,
@@ -22,7 +22,7 @@ export class UserService {
   }
 
   async deleteUser(id: number, companyID: number) {
-    return prisma.user.delete({
+    return await prisma.user.delete({
       select: {
         email: true,
         firstName: true,
@@ -75,7 +75,7 @@ export class UserService {
   }
 
   async listUsers(companyID: number) {
-    return prisma.user.findMany({
+    return await prisma.user.findMany({
       select: {
         companyID: true,
         createdAt: true,
@@ -91,7 +91,7 @@ export class UserService {
   }
 
   async updateUser(id: number, companyID: number, data: Partial<User>) {
-    return prisma.user.update({
+    return await prisma.user.update({
       data,
       select: {
         companyID: true,

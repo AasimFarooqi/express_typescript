@@ -3,6 +3,7 @@ import { BaseController } from '#controllers/base.controller.js';
 import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
+import { User } from '@prisma/client';
 import { NextFunction, Request, Response } from 'express';
 
 export class UserController extends BaseController {
@@ -35,10 +36,7 @@ export class UserController extends BaseController {
 
   updateUser = async (
     req: TypedRequestBody<{
-      _method: string;
-      data: Partial<{
-        tokenVersion: number;
-      }>;
+      data: Partial<User>;
       id: number;
     }>,
     res: Response,
@@ -58,6 +56,7 @@ export class UserController extends BaseController {
       const companyID = req.user.companyId;
       const data = {
         ...req.body.data,
+        companyID: companyID,
       };
 
       return await this.userService.updateUser(req.body.id, companyID, data);

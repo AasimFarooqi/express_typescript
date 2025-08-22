@@ -53,9 +53,3 @@ export const updateVehicleSchema = z.object({
     id: z.number(),
   }),
 });
-
-export const deleteVehicleSchema = z.object({
-  body: z.object({
-    id: z.number(),
-  }),
-});

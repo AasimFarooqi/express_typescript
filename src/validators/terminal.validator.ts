@@ -28,9 +28,3 @@ export const updateTerminalSchema = z.object({
     id: z.number(),
   }),
 });
-
-export const deleteTerminalSchema = z.object({
-  body: z.object({
-    id: z.number(),
-  }),
-});
