@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx --watch src/index.ts",
-    "start": "node dist/src/index.js",
+    "start": "node dist/index.js",
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf ./dist",
     "type-check": "tsc --noEmit",
@@ -20,7 +20,7 @@
     "prepare": "is-ci || husky"
   },
   "imports": {
-    "#*": "./dist/src/*"
+    "#*": "./dist/*"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
