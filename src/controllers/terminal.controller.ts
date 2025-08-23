@@ -29,10 +29,10 @@ export class TerminalController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
       };
 
       return await this.terminalService.createTerminal(data);
@@ -55,10 +55,10 @@ export class TerminalController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const terminalId = Number(req.params.terminalId);
 
-      return await this.terminalService.deleteTerminal(terminalId, companyID);
+      return await this.terminalService.deleteTerminal(terminalId, companyId);
     });
   };
 
@@ -78,10 +78,10 @@ export class TerminalController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const terminalId = Number(req.params.terminalId);
 
-      return await this.terminalService.getTerminalById(terminalId, companyID);
+      return await this.terminalService.getTerminalById(terminalId, companyId);
     });
   };
 
@@ -114,15 +114,15 @@ export class TerminalController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
       };
 
       return await this.terminalService.updateTerminal(
         req.body.id,
-        companyID,
+        companyId,
         data,
       );
     });

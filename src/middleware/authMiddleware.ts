@@ -195,16 +195,16 @@ const mobileAuth = (req: Request, next: NextFunction) => {
 const checkTokenVersion = async (
   id: number,
   tVersion: number,
-  companyID: number,
-  roleID: number,
+  companyId: number,
+  roleId: number,
 ) => {
   try {
     let tokenValid: boolean | null = null;
     const userServiceInstance = new UserService();
     const returnedUser = await userServiceInstance.getUserById(
       id,
-      companyID,
-      roleID,
+      companyId,
+      roleId,
     );
 
     if (returnedUser.tokenVersion !== tVersion) {
@@ -212,7 +212,7 @@ const checkTokenVersion = async (
     } else {
       tokenValid = true;
 
-      await userServiceInstance.updateUser(id, companyID, {
+      await userServiceInstance.updateUser(id, companyId, {
         tokenVersion: returnedUser.tokenVersion + 1,
       });
     }

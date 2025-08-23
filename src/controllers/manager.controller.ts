@@ -49,10 +49,10 @@ export class ManagerController extends BaseController {
       //@ts-expect-error for password if password not in body.data
       delete req.body.data.password;
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
         passwordHash: hashedPassword,
       };
 
@@ -76,10 +76,10 @@ export class ManagerController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const managerId = Number(req.params.managerId);
 
-      return await this.userService.deleteUser(managerId, companyID);
+      return await this.userService.deleteUser(managerId, companyId);
     });
   };
 
@@ -99,11 +99,11 @@ export class ManagerController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const managerId = Number(req.params.managerId);
       const roleId = Number(req.params.roleId);
 
-      return await this.userService.getUserById(managerId, companyID, roleId);
+      return await this.userService.getUserById(managerId, companyId, roleId);
     });
   };
 
@@ -123,9 +123,9 @@ export class ManagerController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
-      const roleID = Number(req.params.roleId);
-      return await this.userService.listUsers(companyID, roleID);
+      const companyId = req.user.companyId;
+      const roleId = Number(req.params.roleId);
+      return await this.userService.listUsers(companyId, roleId);
     });
   };
 
@@ -148,13 +148,13 @@ export class ManagerController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
       };
 
-      return await this.userService.updateUser(req.body.id, companyID, data);
+      return await this.userService.updateUser(req.body.id, companyId, data);
     });
   };
 }

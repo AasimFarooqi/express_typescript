@@ -27,11 +27,11 @@ export class UserController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
-      const userID = req.user.userId;
-      const roleID = req.user.roleId;
+      const companyId = req.user.companyId;
+      const userId = req.user.userId;
+      const roleId = req.user.roleId;
 
-      return await this.userService.getUserById(userID, companyID, roleID);
+      return await this.userService.getUserById(userId, companyId, roleId);
     });
   };
 
@@ -54,13 +54,13 @@ export class UserController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
       };
 
-      return await this.userService.updateUser(req.body.id, companyID, data);
+      return await this.userService.updateUser(req.body.id, companyId, data);
     });
   };
 }

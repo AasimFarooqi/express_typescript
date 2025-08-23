@@ -29,10 +29,10 @@ export class VehicleController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
       };
 
       return await this.vehicleService.createVehicle(data);
@@ -55,10 +55,10 @@ export class VehicleController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
-      return await this.vehicleService.deleteVehicle(vehicleId, companyID);
+      return await this.vehicleService.deleteVehicle(vehicleId, companyId);
     });
   };
 
@@ -78,10 +78,10 @@ export class VehicleController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
-      return await this.vehicleService.getVehicleById(vehicleId, companyID);
+      return await this.vehicleService.getVehicleById(vehicleId, companyId);
     });
   };
 
@@ -114,15 +114,15 @@ export class VehicleController extends BaseController {
         );
       }
 
-      const companyID = req.user.companyId;
+      const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
-        companyID: companyID,
+        companyId: companyId,
       };
 
       return await this.vehicleService.updateVehicle(
         req.body.id,
-        companyID,
+        companyId,
         data,
       );
     });
