@@ -30,7 +30,7 @@ router.delete(
   managerController.deleteManager,
 );
 router.put(
-  '/update-manager/:roleId',
+  '/update-manager',
   requireAuth,
   validateRequest(updateUserSchema),
   managerController.updateManager,

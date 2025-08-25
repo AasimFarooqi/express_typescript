@@ -3,37 +3,153 @@ import { z } from 'zod';
 export const createUserSchema = z.object({
   body: z.object({
     data: z.object({
-      email: z.email(),
-      firstName: z.string(),
-      image: z.string().optional(),
+      companyId: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val > 0, {
+          error: 'Company ID must be a positive number',
+        }),
+      email: z.email({ error: 'Invalid email address' }),
+      firstName: z.string().min(1, { error: 'First name is required' }),
+      image: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Image must be a non-empty string',
+        }),
       isActive: z.boolean().optional(),
-      lastLogin: z.string().pipe(z.coerce.date()).optional(),
-      lastName: z.string(),
-      password: z.string(),
-      phone: z.string().optional(),
-      roleID: z.number(),
-      timezone: z.string().optional(),
-      tokenVersion: z.number().optional(),
+      lastLogin: z
+        .string()
+        .pipe(z.coerce.date())
+        .nullable()
+        .optional()
+        .refine(
+          (val) => val === undefined || val === null || !isNaN(val.getTime()),
+          {
+            error: 'Last login must be a valid date',
+          },
+        ),
+      lastName: z.string().min(1, { error: 'Last name is required' }),
+      password: z.string().min(1, { error: 'Password is required' }),
+      phone: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Phone must be a non-empty string',
+        }),
+      roleId: z.number().refine((val) => val > 0, {
+        error: 'Role ID must be a positive number',
+      }),
+      terminalId: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val > 0, {
+          error: 'Terminal ID must be a positive number',
+        }),
+      timezone: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Timezone must be a non-empty string',
+        }),
+      tokenVersion: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val >= 0, {
+          error: 'Token version must be a non-negative number',
+        }),
     }),
   }),
 });
 
 export const updateUserSchema = z.object({
   body: z.object({
-    data: z.object({
-      companyID: z.number().optional(),
-      email: z.email().optional(),
-      firstName: z.string().optional(),
-      image: z.string().optional(),
+    data: z.strictObject({
+      companyId: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val > 0, {
+          error: 'Company ID must be a positive number',
+        }),
+      email: z.email({ error: 'Invalid email address' }).nullable().optional(),
+      firstName: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'First name be a non-empty string',
+        }),
+      image: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Image be a non-empty string',
+        }),
       isActive: z.boolean().optional(),
-      lastLogin: z.string().pipe(z.coerce.date()).optional(),
-      lastName: z.string().optional(),
-      password: z.string().optional(),
-      phone: z.string().optional(),
-      roleID: z.number().optional(),
-      timezone: z.string().optional(),
-      tokenVersion: z.number().optional(),
+      lastLogin: z
+        .string()
+        .pipe(z.coerce.date())
+        .nullable()
+        .optional()
+        .refine(
+          (val) => val === undefined || val === null || !isNaN(val.getTime()),
+          {
+            error: 'Last login must be a valid date',
+          },
+        ),
+      lastName: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Last name be a non-empty string',
+        }),
+      phone: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Phone must be a non-empty string',
+        }),
+      roleId: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val > 0, {
+          error: 'Role ID must be a positive number',
+        }),
+      terminalId: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val > 0, {
+          error: 'Terminal ID must be a positive number',
+        }),
+      timezone: z
+        .string()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val.length > 0, {
+          error: 'Timezone must be a valid date',
+        }),
+      tokenVersion: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === undefined || val === null || val >= 0, {
+          error: 'Token version must be a non-negative number',
+        }),
     }),
-    id: z.number(),
+    id: z.number().refine((val) => val > 0, {
+      error: 'User ID must be a positive number',
+    }),
   }),
 });
