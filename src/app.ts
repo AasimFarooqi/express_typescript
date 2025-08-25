@@ -8,6 +8,8 @@ import { requestId } from '#middleware/requestId.js';
 import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
 import managerRoutes from '#routes/manager.route.js';
+import roleRoutes from '#routes/role.route.js';
+import s3Routes from '#routes/s3.route.js';
 import terminalRoutes from '#routes/terminal.route.js';
 import userRoutes from '#routes/user.route.js';
 import vehicleRoutes from '#routes/vehicle.route.js';
@@ -64,6 +66,8 @@ app.use('/api/vehicle', vehicleRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/terminal', terminalRoutes);
 app.use('/api/manager', managerRoutes);
+app.use('/api/role', roleRoutes);
+app.use('/api/s3', s3Routes);
 
 // Add this as the last middleware (before error handler)
 app.use(notFoundHandler);

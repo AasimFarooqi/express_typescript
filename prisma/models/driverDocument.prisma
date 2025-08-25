@@ -4,6 +4,8 @@ model DriverDocument {
     companyId    Int
     driver       Driver    @relation(fields: [driverId], references: [id])
     driverId     Int
+    terminal     Terminal? @relation(fields: [terminalId], references: [id])
+    terminalId   Int?
     documentType String?
     filePath     String
     issueDate    DateTime?

@@ -9,8 +9,8 @@ model Vehicle {
   id                    Int           @id @default(autoincrement())
   company               Company       @relation(fields: [companyId], references: [id])
   companyId             Int
-  terminal              Terminal      @relation(fields: [terminalId], references: [id])
-  terminalId            Int
+  terminal              Terminal?     @relation(fields: [terminalId], references: [id])
+  terminalId            Int?
   type                  VehicleType?  @relation(fields: [typeId], references: [id])
   typeId                Int?
   make                  String

@@ -7,12 +7,16 @@ model Terminal {
   city       String
   province   String
   postalCode String
-  manager    User?    @relation(fields: [managerId], references: [id])
+  manager    User?    @relation("managerUser", fields: [managerId], references: [id])
   managerId  Int?
   isActive   Boolean  @default(true)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  vehicles Vehicle[]
-  drivers  Driver[]
+  vehicles         Vehicle[]
+  drivers          Driver[]
+  users            User[]
+  driverDocuments  DriverDocument[]
+  vehiclesAssigned VehicleAssignment[]
+  vehiclesTypes    VehicleType[]
 }

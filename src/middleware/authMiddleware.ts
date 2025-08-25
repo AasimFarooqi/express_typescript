@@ -65,6 +65,7 @@ const webAuth = async (req: Request, res: Response, next: NextFunction) => {
     req.user = {
       companyId: decoded.companyId,
       roleId: decoded.roleId,
+      terminalId: decoded.terminalId,
       userId: decoded.userId,
     };
 
@@ -172,6 +173,7 @@ const mobileAuth = (req: Request, next: NextFunction) => {
     req.user = {
       companyId: decoded.companyId,
       roleId: decoded.roleId,
+      terminalId: decoded.terminalId,
       userId: decoded.userId,
     };
 

@@ -50,12 +50,14 @@ export class AuthService {
       user.id,
       user.roleId,
       user.companyId,
+      user.terminalId,
     );
     const refreshToken = this.generateRefreshToken(
       user.id,
       user.roleId,
       incrementTokenVersion,
       user.companyId,
+      user.terminalId,
     );
 
     await prisma.user.update({
@@ -78,6 +80,7 @@ export class AuthService {
           id: user.id,
           lastName: user.lastName,
           roleId: user.roleId,
+          terminalId: user.terminalId,
         },
       };
     }
@@ -121,6 +124,7 @@ export class AuthService {
         id: user.id,
         lastName: user.lastName,
         roleId: user.roleId,
+        terminalId: user.terminalId,
       },
     };
   }
@@ -190,11 +194,12 @@ export class AuthService {
     userId: number,
     roleId: number,
     companyId: number,
+    terminalId: null | number,
   ): string {
     const secret = process.env.JWT_SECRET as Secret;
     const expiry = process.env.JWT_EXPIRY as StringValue;
 
-    return jwt.sign({ companyId, roleId, userId }, secret, {
+    return jwt.sign({ companyId, roleId, terminalId, userId }, secret, {
       expiresIn: expiry,
     });
   }
@@ -204,12 +209,17 @@ export class AuthService {
     roleId: number,
     tVersion: number,
     companyId: number,
+    terminalId: null | number,
   ): string {
     const secret = process.env.REFRESH_TOKEN_SECRET as Secret;
     const expiry = process.env.REFRESH_TOKEN_EXPIRY as StringValue;
 
-    return jwt.sign({ companyId, roleId, tVersion, userId }, secret, {
-      expiresIn: expiry,
-    });
+    return jwt.sign(
+      { companyId, roleId, terminalId, tVersion, userId },
+      secret,
+      {
+        expiresIn: expiry,
+      },
+    );
   }
 }

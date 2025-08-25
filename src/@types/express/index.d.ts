@@ -8,6 +8,7 @@ declare global {
       user: {
         companyId: number;
         roleId: number;
+        terminalId: null | number;
         userId: number;
       };
     }

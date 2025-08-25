@@ -8,6 +8,8 @@ model VehicleAssignment {
     driverId         Int
     assigner         User      @relation("Assigner", fields: [assignedBy], references: [id])
     assignedBy       Int
+    terminal         Terminal? @relation(fields: [terminalId], references: [id])
+    terminalId       Int?
     assignmentDate   DateTime  @default(now())
     unassignmentDate DateTime?
     unassigner       User?     @relation("UnAssigner", fields: [unassignedBy], references: [id])
