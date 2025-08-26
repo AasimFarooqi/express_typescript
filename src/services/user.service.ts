@@ -36,7 +36,7 @@ export class UserService {
     });
   }
 
-  async getUserById(id: number, companyId: number, roleId: number) {
+  async getUserById(id: number, companyId: number) {
     const user = await prisma.user.findFirst({
       select: {
         company: {
@@ -61,7 +61,7 @@ export class UserService {
         tokenVersion: true,
         updatedAt: true,
       },
-      where: { companyId, id, roleId },
+      where: { companyId, id },
     });
 
     if (!user) {

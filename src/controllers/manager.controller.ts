@@ -108,9 +108,8 @@ export class ManagerController extends BaseController {
 
       const companyId = req.user.companyId;
       const managerId = Number(req.params.managerId);
-      const roleId = Number(req.params.roleId);
 
-      return await this.userService.getUserById(managerId, companyId, roleId);
+      return await this.userService.getUserById(managerId, companyId);
     });
   };
 
@@ -131,7 +130,7 @@ export class ManagerController extends BaseController {
       }
 
       const companyId = req.user.companyId;
-      const roleId = Number(req.params.roleId);
+      const roleId = req.user.roleId;
       return await this.userService.listUsers(companyId, roleId);
     });
   };

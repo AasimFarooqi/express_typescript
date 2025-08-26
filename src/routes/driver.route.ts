@@ -24,5 +24,11 @@ router.post(
   validateRequest(createDriverSchema),
   driverController.createDriver,
 );
+router.get('/list-driver', requireAuth, driverController.listDrivers);
+router.get(
+  '/get-driver/:driverId',
+  requireAuth,
+  driverController.getDriverById,
+);
 
 export default router;

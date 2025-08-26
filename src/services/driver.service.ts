@@ -51,6 +51,7 @@ export class DriverService {
         user: {
           select: {
             firstName: true,
+            id: true,
             lastName: true,
           },
         },
@@ -81,6 +82,7 @@ export class DriverService {
         user: {
           select: {
             firstName: true,
+            id: true,
             lastName: true,
           },
         },

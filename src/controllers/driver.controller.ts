@@ -7,7 +7,7 @@ import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { Driver, PrismaClient, User } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import { NextFunction, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 const prisma = new PrismaClient();
 
@@ -116,4 +116,83 @@ export class DriverController extends BaseController {
       });
     });
   };
+
+  getDriverById = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId || !req.params.driverId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/Driver id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      const driverId = Number(req.params.driverId);
+      return await this.driverService.getDriverById(driverId, companyId);
+    });
+  };
+
+  listDrivers = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      return await this.driverService.listDrivers(companyId);
+    });
+  };
+
+  //   updateDriver = async (
+  //     req: TypedRequestBody<{
+  //       data: Partial<Driver>;
+  //       id: number;
+  //     }>,
+  //     res: Response,
+  //     next: NextFunction,
+  //   ): Promise<void> => {
+  //     await this.handleRequest(req, res, next, async () => {
+  //       if (!req.user.companyId) {
+  //         throw new AppError(
+  //           ErrorCode.UNAUTHORIZED,
+  //           true,
+  //           'Company id not found',
+  //           undefined,
+  //           401,
+  //         );
+  //       }
+
+  //       return await prisma.$transaction(async (tx) => {
+  //         const companyId = req.user.companyId;
+  //         const data = {
+  //           ...req.body.data,
+  //           companyId: companyId,
+  //         };
+
+  //         return await this.driverService.updateDriver(
+  //           req.body.id,
+  //           companyId,
+  //           data,
+  //           tx,
+  //         );
+  //       });
+  //     });
+  //   };
 }
