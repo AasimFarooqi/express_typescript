@@ -45,13 +45,7 @@ export const createUserSchema = z.object({
       roleId: z.number().refine((val) => val > 0, {
         error: 'Role ID must be a positive number',
       }),
-      terminalId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val > 0, {
-          error: 'Terminal ID must be a positive number',
-        }),
+      terminalId: z.number({ error: 'Terminal Id is required' }),
       timezone: z
         .string()
         .nullable()
@@ -128,13 +122,7 @@ export const updateUserSchema = z.object({
         .refine((val) => val === undefined || val === null || val > 0, {
           error: 'Role ID must be a positive number',
         }),
-      terminalId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val > 0, {
-          error: 'Terminal ID must be a positive number',
-        }),
+      terminalId: z.number({ error: 'Terminal Id is required' }),
       timezone: z
         .string()
         .nullable()

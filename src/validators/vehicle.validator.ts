@@ -85,13 +85,7 @@ export const createVehicleSchema = z.object({
             error: 'Registration expiry must be a valid date',
           },
         ),
-      terminalID: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Terminal ID must be a positive number',
-        }),
+      terminalId: z.number({ error: 'Terminal Id is required' }),
       typeId: z
         .number()
         .nullable()
@@ -219,13 +213,7 @@ export const updateVehicleSchema = z.object({
             error: 'Registration expiry must be a valid date',
           },
         ),
-      terminalID: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Terminal ID must be a positive number',
-        }),
+      terminalId: z.number({ error: 'Terminal Id is required' }),
       typeId: z
         .number()
         .nullable()
