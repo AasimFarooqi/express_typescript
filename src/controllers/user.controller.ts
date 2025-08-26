@@ -29,9 +29,8 @@ export class UserController extends BaseController {
 
       const companyId = req.user.companyId;
       const userId = req.user.userId;
-      const roleId = req.user.roleId;
 
-      return await this.userService.getUserById(userId, companyId, roleId);
+      return await this.userService.getUserById(userId, companyId);
     });
   };
 
