@@ -1,12 +1,15 @@
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 export class CompanyService {
-  async getCompanyById(id: number) {
-    const company = await prisma.company.findUnique({
+  async getCompanyById(
+    id: number,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    const company = await tx.company.findUnique({
       select: {
         createdAt: true,
         id: true,

@@ -23,8 +23,8 @@ model Driver {
     sinExpiry        DateTime?
     abstractFilePath String?
     currentStatus    DriverStatus @default(AVAILABLE)
-    currentVehicle   Vehicle?     @relation(fields: [currentVehicleID], references: [id])
-    currentVehicleID Int?
+    currentVehicle   Vehicle?     @relation(fields: [currentVehicleId], references: [id])
+    currentVehicleId Int?
     hireDate         DateTime
     isActive         Boolean      @default(true)
     createdAt        DateTime     @default(now())

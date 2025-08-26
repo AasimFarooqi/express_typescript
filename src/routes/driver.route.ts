@@ -1,0 +1,28 @@
+import { DriverController } from '#controllers/driver.controller.js';
+import { requireAuth } from '#middleware/authMiddleware.js';
+import { validateRequest } from '#middleware/validateRequest.js';
+import { CompanyService } from '#services/company.service.js';
+import { DriverService } from '#services/driver.service.js';
+import { UserService } from '#services/user.service.js';
+import { createDriverSchema } from '#validators/driver.validator.js';
+import { Router } from 'express';
+
+const router = Router();
+
+const driverService = new DriverService();
+const userService = new UserService();
+const companyService = new CompanyService();
+const driverController = new DriverController(
+  driverService,
+  userService,
+  companyService,
+);
+
+router.post(
+  '/create-driver',
+  requireAuth,
+  validateRequest(createDriverSchema),
+  driverController.createDriver,
+);
+
+export default router;

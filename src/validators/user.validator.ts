@@ -32,7 +32,9 @@ export const createUserSchema = z.object({
           },
         ),
       lastName: z.string().min(1, { error: 'Last name is required' }),
-      password: z.string().min(1, { error: 'Password is required' }),
+      password: z
+        .string()
+        .min(6, { error: 'Password is must be six characters long' }),
       phone: z
         .string()
         .nullable()

@@ -1,12 +1,15 @@
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { Driver, PrismaClient } from '@prisma/client';
+import { Driver, Prisma, PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 export class DriverService {
-  async createDriver(data: Omit<Driver, 'createdAt' | 'id' | 'updatedAt'>) {
-    return await prisma.driver.create({
+  async createDriver(
+    data: Omit<Driver, 'createdAt' | 'id' | 'updatedAt'>,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    return await tx.driver.create({
       data,
       select: {
         createdAt: true,

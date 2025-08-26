@@ -11,7 +11,7 @@ export const createVehicleSchema = z.object({
           error: 'Current odometer must be a non-negative number',
         }),
       currentStatus: z
-        .enum(['Available', 'InUse', 'InMaintenance', 'OutOfService'], {
+        .enum(['AVAILABLE', 'IN_USE', 'IN_MAINTENANCE', 'OUT_OF_SERVICE'], {
           error: 'Invalid current status',
         })
         .nullable()
@@ -120,7 +120,7 @@ export const updateVehicleSchema = z.object({
           error: 'Current odometer must be a non-negative number',
         }),
       currentStatus: z
-        .enum(['Available', 'InUse', 'InMaintenance', 'OutOfService'], {
+        .enum(['AVAILABLE', 'IN_USE', 'IN_MAINTENANCE', 'OUT_OF_SERVICE'], {
           error: 'Invalid current status',
         })
         .nullable()

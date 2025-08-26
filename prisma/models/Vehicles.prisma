@@ -1,8 +1,8 @@
 enum VehicleStatus {
-  Available
-  InUse
-  InMaintenance
-  OutOfService
+  AVAILABLE
+  IN_USE
+  IN_MAINTENANCE
+  OUT_OF_SERVICE
 }
 
 model Vehicle {
@@ -18,7 +18,7 @@ model Vehicle {
   year                  Int
   licensePlate          String        @unique
   vin                   String        @unique
-  currentStatus         VehicleStatus @default(Available)
+  currentStatus         VehicleStatus @default(AVAILABLE)
   currentOdometer       Float         @default(0.00)
   fuelType              String
   insurancePolicyNumber String?

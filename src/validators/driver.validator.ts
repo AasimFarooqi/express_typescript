@@ -26,7 +26,7 @@ export const createDriverSchema = z.object({
         )
         .nullable()
         .optional(),
-      currentVehicleID: z
+      currentVehicleId: z
         .number()
         .nullable()
         .optional()
@@ -34,19 +34,13 @@ export const createDriverSchema = z.object({
           error: 'Current vehicle ID must be a positive number',
         }),
       email: z.email({ error: 'Invalid email address' }),
-      employeeID: z.string().min(1, { error: 'Employee ID is required' }),
       firstName: z.string().min(1, { error: 'First name is required' }),
       hireDate: z
         .string()
         .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'Hire date must be a valid date',
-          },
-        ),
+        .refine((val) => !isNaN(val.getTime()), {
+          error: 'Hire date must be a valid date',
+        }),
       image: z
         .string()
         .nullable()
@@ -71,16 +65,13 @@ export const createDriverSchema = z.object({
       licenseExpiry: z
         .string()
         .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'License expiry must be a valid date',
-          },
-        ),
+        .refine((val) => !isNaN(val.getTime()), {
+          error: 'License expiry must be a valid date',
+        }),
       licenseNumber: z.string().min(1, { error: 'License number is required' }),
-      password: z.string().min(1, { error: 'Password is required' }),
+      password: z
+        .string()
+        .min(6, { error: 'Password is must be six characters long' }),
       phone: z
         .string()
         .nullable()
@@ -100,13 +91,7 @@ export const createDriverSchema = z.object({
           },
         ),
       sinNumber: z.string().min(1, { error: 'SIN number is required' }),
-      terminalId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Terminal ID must be a positive number',
-        }),
+      terminalId: z.number({ error: 'Terminal Id is required' }),
       timezone: z
         .string()
         .nullable()
@@ -114,20 +99,13 @@ export const createDriverSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Timezone must be a non-empty string',
         }),
-      userId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'User ID must be a positive number',
-        }),
     }),
   }),
 });
 
 export const updateDriverSchema = z.object({
   body: z.object({
-    data: z.object({
+    data: z.strictObject({
       abstractFilePath: z
         .string()
         .nullable()
@@ -151,7 +129,7 @@ export const updateDriverSchema = z.object({
         )
         .nullable()
         .optional(),
-      currentVehicleID: z
+      currentVehicleId: z
         .number()
         .nullable()
         .optional()
@@ -165,7 +143,7 @@ export const updateDriverSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Email must be a non-empty string',
         }),
-      employeeID: z
+      employeeId: z
         .string()
         .nullable()
         .optional()
@@ -241,13 +219,6 @@ export const updateDriverSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'License number must be a non-empty string',
         }),
-      password: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Password must be a non-empty string',
-        }),
       phone: z
         .string()
         .nullable()
@@ -286,13 +257,6 @@ export const updateDriverSchema = z.object({
         .optional()
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Timezone must be a non-empty string',
-        }),
-      userId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'User ID must be a positive number',
         }),
     }),
     id: z.number().refine((val) => val > 0, {

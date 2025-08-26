@@ -1,12 +1,15 @@
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient, User } from '@prisma/client';
+import { Prisma, PrismaClient, User } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 export class UserService {
-  async createUser(data: Omit<User, 'createdAt' | 'id' | 'updatedAt'>) {
-    return await prisma.user.create({
+  async createUser(
+    data: Omit<User, 'createdAt' | 'id' | 'tokenVersion' | 'updatedAt'>,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    return await tx.user.create({
       data,
       select: {
         companyId: true,
