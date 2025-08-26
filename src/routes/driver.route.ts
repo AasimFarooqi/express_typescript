@@ -4,7 +4,10 @@ import { validateRequest } from '#middleware/validateRequest.js';
 import { CompanyService } from '#services/company.service.js';
 import { DriverService } from '#services/driver.service.js';
 import { UserService } from '#services/user.service.js';
-import { createDriverSchema } from '#validators/driver.validator.js';
+import {
+  createDriverSchema,
+  updateDriverSchema,
+} from '#validators/driver.validator.js';
 import { Router } from 'express';
 
 const router = Router();
@@ -25,6 +28,12 @@ router.post(
   driverController.createDriver,
 );
 router.get('/list-driver', requireAuth, driverController.listDrivers);
+router.put(
+  '/update-driver',
+  requireAuth,
+  validateRequest(updateDriverSchema),
+  driverController.updateDriver,
+);
 router.get(
   '/get-driver/:driverId',
   requireAuth,

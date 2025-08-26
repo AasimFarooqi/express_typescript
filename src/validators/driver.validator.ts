@@ -143,13 +143,6 @@ export const updateDriverSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Email must be a non-empty string',
         }),
-      employeeId: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Employee ID must be a non-empty string',
-        }),
       firstName: z
         .string()
         .nullable()

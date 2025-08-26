@@ -81,13 +81,13 @@ export class DriverController extends BaseController {
           firstName: req.body.data.firstName,
           image: req.body.data.image,
           isActive: req.body.data.isActive || true,
-          lastLogin: req.body.data.lastLogin ?? new Date(),
+          lastLogin: req.body.data.lastLogin ?? null,
           lastName: req.body.data.lastName,
           passwordHash: hashedPassword,
           phone: req.body.data.phone,
-          roleId: req.user.roleId,
+          roleId: req.body.data.roleId,
           terminalId: req.body.data.terminalId,
-          timezone: req.body.data.timezone ?? '',
+          timezone: req.body.data.timezone ?? null,
         };
 
         const user = await this.userService.createUser(userData, tx);
@@ -106,7 +106,7 @@ export class DriverController extends BaseController {
           licenseClass: req.body.data.licenseClass,
           licenseExpiry: req.body.data.licenseExpiry,
           licenseNumber: req.body.data.licenseNumber,
-          sinExpiry: req.body.data.sinExpiry ?? new Date(),
+          sinExpiry: req.body.data.sinExpiry ?? null,
           sinNumber: req.body.data.sinNumber,
           terminalId: req.body.data.terminalId,
           userId: user.id,
@@ -160,39 +160,82 @@ export class DriverController extends BaseController {
     });
   };
 
-  //   updateDriver = async (
-  //     req: TypedRequestBody<{
-  //       data: Partial<Driver>;
-  //       id: number;
-  //     }>,
-  //     res: Response,
-  //     next: NextFunction,
-  //   ): Promise<void> => {
-  //     await this.handleRequest(req, res, next, async () => {
-  //       if (!req.user.companyId) {
-  //         throw new AppError(
-  //           ErrorCode.UNAUTHORIZED,
-  //           true,
-  //           'Company id not found',
-  //           undefined,
-  //           401,
-  //         );
-  //       }
+  updateDriver = async (
+    req: TypedRequestBody<{
+      data: Partial<Driver & User>;
+      id: number;
+    }>,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId && !req.user.userId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/User id not found',
+          undefined,
+          401,
+        );
+      }
 
-  //       return await prisma.$transaction(async (tx) => {
-  //         const companyId = req.user.companyId;
-  //         const data = {
-  //           ...req.body.data,
-  //           companyId: companyId,
-  //         };
+      return await prisma.$transaction(async (tx) => {
+        const companyId = req.user.companyId;
+        const getUser = await this.userService.getUserById(
+          req.user.userId,
+          companyId,
+          tx,
+        );
 
-  //         return await this.driverService.updateDriver(
-  //           req.body.id,
-  //           companyId,
-  //           data,
-  //           tx,
-  //         );
-  //       });
-  //     });
-  //   };
+        const userData = {
+          email: req.body.data.email ?? getUser.email,
+          firstName: req.body.data.firstName ?? getUser.firstName,
+          image: req.body.data.image ?? getUser.image,
+          isActive: req.body.data.isActive ?? getUser.isActive,
+          lastLogin: req.body.data.lastLogin ?? getUser.lastLogin,
+          lastName: req.body.data.lastName ?? getUser.lastName,
+          phone: req.body.data.phone ?? getUser.phone,
+          roleId: req.body.data.roleId ?? getUser.roleId,
+          terminalId: req.body.data.terminalId ?? getUser.terminalId,
+          timezone: req.body.data.timezone ?? getUser.timezone,
+        };
+
+        await this.userService.updateUser(
+          req.user.userId,
+          companyId,
+          userData,
+          tx,
+        );
+
+        const getDriver = await this.driverService.getDriverById(
+          req.user.userId,
+          companyId,
+          tx,
+        );
+
+        const driverData = {
+          abstractFilePath:
+            req.body.data.abstractFilePath ?? getDriver.abstractFilePath,
+          currentStatus: req.body.data.currentStatus ?? getDriver.currentStatus,
+          currentVehicleId:
+            req.body.data.currentVehicleId ?? getDriver.currentVehicleId,
+          hireDate: req.body.data.hireDate ?? getDriver.hireDate,
+          isActive: req.body.data.isActive ?? getDriver.isActive,
+          licenseClass: req.body.data.licenseClass ?? getDriver.licenseClass,
+          licenseExpiry: req.body.data.licenseExpiry ?? getDriver.licenseExpiry,
+          licenseNumber: req.body.data.licenseNumber ?? getDriver.licenseNumber,
+          sinExpiry: req.body.data.sinExpiry ?? getDriver.sinExpiry,
+          sinNumber: req.body.data.sinNumber ?? getDriver.sinNumber,
+          terminalId: req.body.data.terminalId ?? getDriver.terminalId,
+        };
+
+        return await this.driverService.updateDriver(
+          req.body.id,
+          companyId,
+          driverData,
+          tx,
+        );
+      });
+    });
+  };
 }

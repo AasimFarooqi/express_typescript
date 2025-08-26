@@ -36,30 +36,15 @@ export class UserService {
     });
   }
 
-  async getUserById(id: number, companyId: number) {
-    const user = await prisma.user.findFirst({
-      select: {
-        company: {
-          select: {
-            id: true,
-            name: true,
-          },
-        },
-        companyId: true,
-        createdAt: true,
-        email: true,
-        firstName: true,
-        id: true,
-        lastName: true,
-        role: {
-          select: {
-            id: true,
-            name: true,
-          },
-        },
-        roleId: true,
-        tokenVersion: true,
-        updatedAt: true,
+  async getUserById(
+    id: number,
+    companyId: number,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    const user = await tx.user.findFirst({
+      include: {
+        company: true,
+        role: true,
       },
       where: { companyId, id },
     });
@@ -93,8 +78,13 @@ export class UserService {
     });
   }
 
-  async updateUser(id: number, companyId: number, data: Partial<User>) {
-    return await prisma.user.update({
+  async updateUser(
+    id: number,
+    companyId: number,
+    data: Partial<User>,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    return await tx.user.update({
       data,
       select: {
         companyId: true,
