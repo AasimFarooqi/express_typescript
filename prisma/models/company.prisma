@@ -1,6 +1,7 @@
 model Company {
   id        Int      @id @default(autoincrement())
   name      String   @unique
+  prefix    String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

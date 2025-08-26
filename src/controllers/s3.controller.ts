@@ -8,7 +8,21 @@ export class S3Controller extends BaseController {
     super();
   }
 
-  handle = async (
+  check = async (req: Request, res: Response, next: NextFunction) => {
+    await this.handleRequest(req, res, next, async () => {
+      const key: string = req.params.key;
+      return await this.s3Service.isFileAvailable(key);
+    });
+  };
+
+  delete = async (req: Request, res: Response, next: NextFunction) => {
+    await this.handleRequest(req, res, next, async () => {
+      const key: string = req.params.key;
+      return await this.s3Service.deleteFile(key);
+    });
+  };
+
+  upload = async (
     req: Request,
     res: Response,
     next: NextFunction,

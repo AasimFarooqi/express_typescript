@@ -1,6 +1,7 @@
 import logger from '#config/logger.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
+import { S3ServiceException } from '@aws-sdk/client-s3';
 import { Prisma } from '@prisma/client';
 
 export class DatabaseError extends AppError {
@@ -45,6 +46,29 @@ export function ErrorHandler(error: unknown, context: string) {
       'Application error occurred',
     );
     return error;
+  }
+
+  if (error instanceof S3ServiceException) {
+    const appError = new AppError(
+      ErrorCode.S3_ERROR,
+      true,
+      error.message,
+      error.$fault,
+      error.$metadata.httpStatusCode ?? 500,
+    );
+
+    logger.warn(
+      {
+        code: error.$fault,
+        context,
+        details: error.name,
+        message: error.message,
+        stack: error.stack,
+        statusCode: error.$metadata.httpStatusCode,
+      },
+      'S3 error occurred',
+    );
+    return appError;
   }
 
   // Log unknown errors

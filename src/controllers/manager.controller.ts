@@ -14,7 +14,9 @@ export class ManagerController extends BaseController {
 
   createManager = async (
     req: TypedRequestBody<{
-      data: Omit<User, 'createdAt' | 'id' | 'passwordHash' | 'updatedAt'>;
+      data: Omit<User, 'createdAt' | 'id' | 'passwordHash' | 'updatedAt'> & {
+        password?: string;
+      };
     }>,
     res: Response,
     next: NextFunction,
@@ -30,11 +32,17 @@ export class ManagerController extends BaseController {
         );
       }
 
-      const hashedPassword = await bcrypt.hash(
-        //@ts-expect-error for password if password not in body.data and not a string
-        req.body.data.password as string,
-        12,
-      );
+      if (!req.body.data.password) {
+        throw new AppError(
+          ErrorCode.BAD_REQUEST,
+          true,
+          'Password field is required',
+          undefined,
+          400,
+        );
+      }
+
+      const hashedPassword = await bcrypt.hash(req.body.data.password, 12);
 
       if (!hashedPassword) {
         throw new AppError(
@@ -46,7 +54,6 @@ export class ManagerController extends BaseController {
         );
       }
 
-      //@ts-expect-error for password if password not in body.data
       delete req.body.data.password;
 
       const companyId = req.user.companyId;

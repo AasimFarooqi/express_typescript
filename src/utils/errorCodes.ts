@@ -16,6 +16,7 @@ export enum ErrorCode {
   INVALID_EMAIL = 'ERR_3003',
   INVALID_PASSWORD = 'ERR_3004',
   INVALID_REQUEST = 'ERR_3005',
+  VALIDATION_ERROR = 'ERR_3006',
 
   // Resource Errors (4xxx)
   NOT_FOUND = 'ERR_4001',
@@ -33,6 +34,6 @@ export enum ErrorCode {
   SERVICE_UNAVAILABLE = 'ERR_6002',
   EXTERNAL_SERVICE_ERROR = 'ERR_6003',
 
-  // Validation Errors (3xxx)
-  VALIDATION_ERROR = 'ERR_3006',
+  // s3 Errors ()
+  S3_ERROR = 'ERR_7001',
 }
