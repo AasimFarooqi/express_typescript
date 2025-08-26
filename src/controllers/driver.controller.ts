@@ -24,7 +24,12 @@ export class DriverController extends BaseController {
     req: TypedRequestBody<{
       data: Omit<
         Driver & User,
-        'createdAt' | 'employeeID' | 'id' | 'passwordHash' | 'updatedAt'
+        | 'createdAt'
+        | 'employeeId'
+        | 'id'
+        | 'passwordHash'
+        | 'tokenVersion'
+        | 'updatedAt'
       > & { password: string };
     }>,
     res: Response,
