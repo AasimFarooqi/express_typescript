@@ -52,7 +52,7 @@ export const setupSecurityHeaders = (app: Express) => {
   );
 
   // Additional custom security headers
-  app.use((req, res, next) => {
+  app.use((_req, res, next) => {
     // Restrict browser features and APIs
     res.setHeader(
       'Permissions-Policy',

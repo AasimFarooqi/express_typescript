@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { z } from 'zod';
 
 export const validateRequest = (schema: z.ZodObject) => {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       schema.parse({
         body: req.body as unknown,

@@ -3,9 +3,9 @@ import { NextFunction, Request, Response } from 'express';
 
 export abstract class BaseController {
   protected async handleRequest<T>(
-    req: Request,
+    _req: Request,
     res: Response,
-    next: NextFunction,
+    _next: NextFunction,
     action: () => Promise<T>,
   ): Promise<void> {
     const result = await action();

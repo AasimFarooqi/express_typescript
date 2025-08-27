@@ -284,7 +284,7 @@ const generateRefreshToken = (
 };
 
 export const requireRole = (roles: number[]) => {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       if (!req.user.roleId || !roles.includes(req.user.roleId)) {
         logger.warn({

@@ -50,12 +50,12 @@ const setupMiddleware = (app: express.Application) => {
 setupMiddleware(app);
 
 // Routes
-app.get('/', (req, res) => {
+app.get('/', (_req, res) => {
   res.json({ message: '🚀 Hello' });
 });
 
 // Health Check
-app.get('/health', (req, res) => {
+app.get('/health', (_req, res) => {
   res.json({
     memoryUsage: process.memoryUsage(),
     status: 'ok',

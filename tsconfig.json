@@ -1,13 +1,41 @@
 {
   "extends": "@tsconfig/node22/tsconfig.json",
   "compilerOptions": {
+    /* Output */
     "outDir": "./dist",
     "rootDir": "./src",
+
+    /* Module Resolution */
+    "module": "node16" /* Node 16+ style ESM (works in Node 22). */,
+    "moduleResolution": "node16" /* Required for proper ESM resolution. */,
+    "resolveJsonModule": true /* Allow importing JSON files. */,
+    "esModuleInterop": true /* Smooth interop with CommonJS modules. */,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Strictness */
+    "strict": true /* Enable all strict checks. */,
+    "noUnusedLocals": true /* Catch unused variables. */,
+    "noUnusedParameters": true /* Catch unused function args. */,
+    "noImplicitReturns": true /* Ensure all code paths return a value. */,
+    "noFallthroughCasesInSwitch": true /* Ensure no switch fallthrough. */,
+
+    /* Path Aliases */
     "baseUrl": "./src",
     "paths": {
-      "#*": ["./*"]
-    }
+      "#*": ["./*"],
+      "@/*": ["./*"]
+    },
+
+    /* Types */
+    "typeRoots": ["./src/@types", "./node_modules/@types"],
+    "types": ["node"],
+
+    /* Source Maps */
+    "sourceMap": false,
+
+    /* Completeness */
+    "skipLibCheck": true
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "node_modules"]
 }
