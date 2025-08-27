@@ -1,4 +1,5 @@
-import { File, UploadedFile } from '#@types/index.js';
+import type { File, UploadedFile } from '#@types/index.js';
+
 import {
   DeleteObjectCommand,
   HeadObjectCommand,

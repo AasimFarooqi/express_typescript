@@ -1,9 +1,10 @@
-import { TypedRequestBody } from '#@types/express/index.js';
+import type { TypedRequestBody } from '#@types/express/index.js';
+import type { User } from '@prisma/client';
+
 import { BaseController } from '#controllers/base.controller.js';
 import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { User } from '@prisma/client';
 import { NextFunction, Request, Response } from 'express';
 
 export class UserController extends BaseController {

@@ -1,3 +1,4 @@
+import type { Secret } from 'jsonwebtoken';
 import type { StringValue } from 'ms';
 
 import { User } from '#@types/index.js';
@@ -7,7 +8,7 @@ import { ErrorCode } from '#utils/errorCodes.js';
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { Response } from 'express';
-import jwt, { Secret } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 
 const prisma = new PrismaClient();
 

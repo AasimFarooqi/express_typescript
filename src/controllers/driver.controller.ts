@@ -1,11 +1,13 @@
-import { TypedRequestBody } from '#@types/express/index.js';
+import type { TypedRequestBody } from '#@types/express/index.js';
+import type { Driver, User } from '@prisma/client';
+
 import { BaseController } from '#controllers/base.controller.js';
 import { CompanyService } from '#services/company.service.js';
 import { DriverService } from '#services/driver.service.js';
 import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { Driver, PrismaClient, User } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { NextFunction, Request, Response } from 'express';
 

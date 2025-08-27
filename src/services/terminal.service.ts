@@ -1,6 +1,8 @@
+import type { Terminal } from '@prisma/client';
+
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient, Terminal } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 

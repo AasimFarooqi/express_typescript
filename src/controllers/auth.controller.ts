@@ -1,4 +1,5 @@
-import { TypedRequestBody } from '#@types/express/index.js';
+import type { TypedRequestBody } from '#@types/express/index.js';
+
 import { BaseController } from '#controllers/base.controller.js';
 import { AuthService } from '#services/auth.service.js';
 import { AppError } from '#utils/appError.js';

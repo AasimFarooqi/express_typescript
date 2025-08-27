@@ -1,5 +1,7 @@
+import type { Logger } from 'pino';
+
 import path from 'path';
-import pino, { Logger } from 'pino';
+import pino from 'pino';
 import 'dotenv/config';
 
 const logger: Logger = pino(

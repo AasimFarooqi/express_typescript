@@ -1,9 +1,10 @@
-import { TypedRequestBody } from '#@types/express/index.js';
+import type { TypedRequestBody } from '#@types/express/index.js';
+import type { Vehicle } from '@prisma/client';
+
 import { BaseController } from '#controllers/base.controller.js';
 import { VehicleService } from '#services/vehicle.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { Vehicle } from '@prisma/client';
 import { NextFunction, Request, Response } from 'express';
 
 export class VehicleController extends BaseController {
@@ -86,12 +87,12 @@ export class VehicleController extends BaseController {
   };
 
   listVehicles = async (
-    req: TypedRequestBody<Request>,
+    req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      return await this.vehicleService.listVehicles();
+      return await this.vehicleService.listVehicles(req);
     });
   };
 

@@ -1,4 +1,5 @@
-import { File } from '#@types/index.js';
+import type { File } from '#@types/index.js';
+
 import { BaseController } from '#controllers/base.controller.js';
 import { S3Service } from '#services/s3.service.js';
 import { NextFunction, Request, Response } from 'express';
