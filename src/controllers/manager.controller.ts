@@ -62,6 +62,7 @@ export class ManagerController extends BaseController {
         ...req.body.data,
         companyId: companyId,
         passwordHash: hashedPassword,
+        roleId: 3,
       };
 
       return await this.userService.createUser(data);
@@ -74,7 +75,7 @@ export class ManagerController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.params.managerId) {
+      if (!req.user.companyId || !req.params.managerId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -97,7 +98,7 @@ export class ManagerController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.params.managerId) {
+      if (!req.user.companyId || !req.params.managerId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -131,7 +132,7 @@ export class ManagerController extends BaseController {
       }
 
       const companyId = req.user.companyId;
-      const roleId = req.user.roleId;
+      const roleId = 3;
       return await this.userService.listUsers(companyId, roleId);
     });
   };
@@ -156,12 +157,12 @@ export class ManagerController extends BaseController {
       }
 
       const companyId = req.user.companyId;
-      const data = {
-        ...req.body.data,
-        companyId: companyId,
-      };
 
-      return await this.userService.updateUser(req.body.id, companyId, data);
+      return await this.userService.updateUser(
+        req.body.id,
+        companyId,
+        req.body.data,
+      );
     });
   };
 }

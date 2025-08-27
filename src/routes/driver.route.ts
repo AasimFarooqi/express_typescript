@@ -28,6 +28,11 @@ router.post(
   driverController.createDriver,
 );
 router.get('/list-driver', requireAuth, driverController.listDrivers);
+router.delete(
+  '/delete-driver/:driverId',
+  requireAuth,
+  driverController.deleteDriver,
+);
 router.put(
   '/update-driver',
   requireAuth,

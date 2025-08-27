@@ -20,7 +20,7 @@ export class ManagerVehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.user.terminalId) {
+      if (!req.user.companyId || !req.user.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -48,7 +48,7 @@ export class ManagerVehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.params.vehicleId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -61,6 +61,21 @@ export class ManagerVehicleController extends BaseController {
       const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
+      const getVehicle = await this.vehicleService.getVehicleById(
+        vehicleId,
+        companyId,
+      );
+
+      if (req.user.terminalId !== getVehicle.terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Terminal mismatch, request denied',
+          undefined,
+          401,
+        );
+      }
+
       return await this.vehicleService.deleteVehicle(vehicleId, companyId);
     });
   };
@@ -71,7 +86,7 @@ export class ManagerVehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.params.vehicleId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -94,7 +109,7 @@ export class ManagerVehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.user.terminalId) {
+      if (!req.user.companyId || !req.user.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -121,13 +136,28 @@ export class ManagerVehicleController extends BaseController {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id or Terminal id not found',
+          'Company/Terminal id not found',
           undefined,
           401,
         );
       }
 
       const companyId = req.user.companyId;
+
+      const getVehicle = await this.vehicleService.getVehicleById(
+        req.body.id,
+        companyId,
+      );
+
+      if (req.user.terminalId !== getVehicle.terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Terminal mismatch, request denied',
+          undefined,
+          401,
+        );
+      }
 
       return await this.vehicleService.updateVehicle(
         req.body.id,

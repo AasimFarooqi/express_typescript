@@ -9,6 +9,7 @@ import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
 import driverRoutes from '#routes/driver.route.js';
 import managerRoutes from '#routes/manager.route.js';
+import managerVehicleRoutes from '#routes/managerVehicle.route.js';
 import roleRoutes from '#routes/role.route.js';
 import s3Routes from '#routes/s3.route.js';
 import terminalRoutes from '#routes/terminal.route.js';
@@ -64,6 +65,7 @@ app.get('/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/vehicle', vehicleRoutes);
+app.use('/api/manager-vehicle', managerVehicleRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/terminal', terminalRoutes);
 app.use('/api/manager', managerRoutes);

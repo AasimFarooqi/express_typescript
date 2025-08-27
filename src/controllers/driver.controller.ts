@@ -87,7 +87,7 @@ export class DriverController extends BaseController {
           lastName: req.body.data.lastName,
           passwordHash: hashedPassword,
           phone: req.body.data.phone,
-          roleId: req.body.data.roleId,
+          roleId: 4,
           terminalId: req.body.data.terminalId,
           timezone: req.body.data.timezone ?? null,
         };
@@ -119,6 +119,42 @@ export class DriverController extends BaseController {
     });
   };
 
+  deleteDriver = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId || !req.params.driverId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/Driver id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      const driverId = Number(req.params.driverId);
+
+      return await prisma.$transaction(async (tx) => {
+        const getDriver = await this.driverService.getDriverById(
+          driverId,
+          companyId,
+          tx,
+        );
+
+        await this.driverService.deleteDriver(driverId, companyId, tx);
+        return await this.userService.deleteUser(
+          getDriver.userId,
+          companyId,
+          tx,
+        );
+      });
+    });
+  };
+
   getDriverById = async (
     req: Request,
     res: Response,
@@ -137,6 +173,7 @@ export class DriverController extends BaseController {
 
       const companyId = req.user.companyId;
       const driverId = Number(req.params.driverId);
+
       return await this.driverService.getDriverById(driverId, companyId);
     });
   };
@@ -171,7 +208,7 @@ export class DriverController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.user.userId) {
+      if (!req.user.companyId || !req.user.userId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -197,7 +234,6 @@ export class DriverController extends BaseController {
           lastLogin: req.body.data.lastLogin ?? getUser.lastLogin,
           lastName: req.body.data.lastName ?? getUser.lastName,
           phone: req.body.data.phone ?? getUser.phone,
-          roleId: req.body.data.roleId ?? getUser.roleId,
           terminalId: req.body.data.terminalId ?? getUser.terminalId,
           timezone: req.body.data.timezone ?? getUser.timezone,
         };

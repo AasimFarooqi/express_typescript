@@ -26,8 +26,12 @@ export class UserService {
     });
   }
 
-  async deleteUser(id: number, companyId: number) {
-    return await prisma.user.delete({
+  async deleteUser(
+    id: number,
+    companyId: number,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    return await tx.user.delete({
       select: {
         email: true,
         firstName: true,

@@ -46,7 +46,7 @@ export class VehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.params.vehicleId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -69,7 +69,7 @@ export class VehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.params.vehicleId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,

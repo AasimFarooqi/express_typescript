@@ -18,7 +18,7 @@ export class UserController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId && !req.user.userId && !req.user.roleId) {
+      if (!req.user.companyId || !req.user.userId || !req.user.roleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,

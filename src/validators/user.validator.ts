@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const createUserSchema = z.object({
   body: z.object({
-    data: z.object({
+    data: z.strictObject({
       companyId: z
         .number()
         .nullable()
@@ -42,9 +42,6 @@ export const createUserSchema = z.object({
         .refine((val) => val === undefined || val === null || val.length > 0, {
           error: 'Phone must be a non-empty string',
         }),
-      roleId: z.number().refine((val) => val > 0, {
-        error: 'Role ID must be a positive number',
-      }),
       terminalId: z.number({ error: 'Terminal Id is required' }),
       timezone: z
         .string()
@@ -114,13 +111,6 @@ export const updateUserSchema = z.object({
         .optional()
         .refine((val) => val === undefined || val === null || val.length > 0, {
           error: 'Phone must be a non-empty string',
-        }),
-      roleId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val > 0, {
-          error: 'Role ID must be a positive number',
         }),
       terminalId: z.number({ error: 'Terminal Id is required' }),
       timezone: z

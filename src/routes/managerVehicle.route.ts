@@ -11,34 +11,30 @@ import { Router } from 'express';
 const router = Router();
 
 const vehicleService = new VehicleService();
-const vehicleController = new ManagerVehicleController(vehicleService);
+const managerVehicleController = new ManagerVehicleController(vehicleService);
 
 router.post(
-  '/create-manager-vehicle',
+  '/create-vehicle',
   requireAuth,
   validateRequest(createManagerVehicleSchema),
-  vehicleController.createVehicle,
+  managerVehicleController.createVehicle,
 );
-router.get(
-  '/list-manager-vehicle',
-  requireAuth,
-  vehicleController.listVehicles,
-);
+router.get('/list-vehicle', requireAuth, managerVehicleController.listVehicles);
 router.delete(
-  '/delete-manager-vehicle/:vehicleId',
+  '/delete-vehicle/:vehicleId',
   requireAuth,
-  vehicleController.deleteVehicle,
+  managerVehicleController.deleteVehicle,
 );
 router.put(
-  '/update-manager-vehicle',
+  '/update-vehicle',
   requireAuth,
   validateRequest(updateManagerVehicleSchema),
-  vehicleController.updateVehicle,
+  managerVehicleController.updateVehicle,
 );
 router.get(
-  '/get-manager-vehicle/:vehicleId',
+  '/get-vehicle/:vehicleId',
   requireAuth,
-  vehicleController.getVehicleById,
+  managerVehicleController.getVehicleById,
 );
 
 export default router;

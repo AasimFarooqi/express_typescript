@@ -27,6 +27,7 @@ export const createManagerVehicleSchema = z.object({
             error: 'CVSE inspection expiry must be a valid date',
           },
         ),
+
       fuelType: z.string().min(1, { error: 'Fuel type is required' }),
       insuranceExpiry: z
         .string()
@@ -46,6 +47,7 @@ export const createManagerVehicleSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Insurance policy number must be a non-empty string',
         }),
+      isActive: z.boolean().optional(),
       licensePlate: z.string().min(1, { error: 'License plate is required' }),
       make: z.string().min(1, { error: 'Make is required' }),
       model: z.string().min(1, { error: 'Model is required' }),
@@ -104,7 +106,7 @@ export const createManagerVehicleSchema = z.object({
 
 export const updateManagerVehicleSchema = z.object({
   body: z.object({
-    data: z.object({
+    data: z.strictObject({
       currentOdometer: z
         .number()
         .nullable()
@@ -154,7 +156,7 @@ export const updateManagerVehicleSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Insurance policy number must be a non-empty string',
         }),
-      isActive: z.boolean().nullable().optional(),
+      isActive: z.boolean().optional(),
       licensePlate: z
         .string()
         .nullable()
