@@ -15,7 +15,10 @@ export class ManagerController extends BaseController {
 
   createManager = async (
     req: TypedRequestBody<{
-      data: Omit<User, 'createdAt' | 'id' | 'passwordHash' | 'updatedAt'> & {
+      data: Omit<
+        User,
+        'createdAt' | 'id' | 'passwordHash' | 'tokenVersion' | 'updatedAt'
+      > & {
         password?: string;
       };
     }>,
@@ -44,16 +47,6 @@ export class ManagerController extends BaseController {
       }
 
       const hashedPassword = await bcrypt.hash(req.body.data.password, 12);
-
-      if (!hashedPassword) {
-        throw new AppError(
-          ErrorCode.MISSING_REQUIRED_FIELD,
-          true,
-          'Password not found',
-          undefined,
-          422,
-        );
-      }
 
       delete req.body.data.password;
 

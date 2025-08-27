@@ -1,0 +1,48 @@
+import { ManagerDriverController } from '#controllers/managerDriver.controller.js';
+import { requireAuth } from '#middleware/authMiddleware.js';
+import { validateRequest } from '#middleware/validateRequest.js';
+import { CompanyService } from '#services/company.service.js';
+import { DriverService } from '#services/driver.service.js';
+import { UserService } from '#services/user.service.js';
+import {
+  createManagerDriverSchema,
+  updateManagerDriverSchema,
+} from '#validators/managerDriver.validator.js';
+import { Router } from 'express';
+
+const router = Router();
+
+const driverService = new DriverService();
+const userService = new UserService();
+const companyService = new CompanyService();
+const managerDriverController = new ManagerDriverController(
+  driverService,
+  userService,
+  companyService,
+);
+
+router.post(
+  '/create-driver',
+  requireAuth,
+  validateRequest(createManagerDriverSchema),
+  managerDriverController.createDriver,
+);
+router.get('/list-driver', requireAuth, managerDriverController.listDrivers);
+router.delete(
+  '/delete-driver/:driverId',
+  requireAuth,
+  managerDriverController.deleteDriver,
+);
+router.put(
+  '/update-driver',
+  requireAuth,
+  validateRequest(updateManagerDriverSchema),
+  managerDriverController.updateDriver,
+);
+router.get(
+  '/get-driver/:driverId',
+  requireAuth,
+  managerDriverController.getDriverById,
+);
+
+export default router;

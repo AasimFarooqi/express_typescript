@@ -12,13 +12,25 @@ export const createUserSchema = z.object({
         }),
       email: z.email({ error: 'Invalid email address' }),
       firstName: z.string().min(1, { error: 'First name is required' }),
-      image: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
-          error: 'Image must be a non-empty string',
-        }),
+      image: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Image must be a non-empty string',
+            },
+          ),
+      ),
       isActive: z.boolean().optional(),
       lastLogin: z
         .string()

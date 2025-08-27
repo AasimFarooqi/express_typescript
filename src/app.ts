@@ -9,6 +9,7 @@ import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
 import driverRoutes from '#routes/driver.route.js';
 import managerRoutes from '#routes/manager.route.js';
+import managerDriverRoutes from '#routes/managerDriver.route.js';
 import managerVehicleRoutes from '#routes/managerVehicle.route.js';
 import roleRoutes from '#routes/role.route.js';
 import s3Routes from '#routes/s3.route.js';
@@ -70,6 +71,7 @@ app.use('/api/user', userRoutes);
 app.use('/api/terminal', terminalRoutes);
 app.use('/api/manager', managerRoutes);
 app.use('/api/driver', driverRoutes);
+app.use('/api/manager-driver', managerDriverRoutes);
 app.use('/api/role', roleRoutes);
 app.use('/api/s3', s3Routes);
 

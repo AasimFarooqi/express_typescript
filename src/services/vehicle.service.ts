@@ -51,9 +51,10 @@ export class VehicleService {
       where:
         req.user.roleId === 3
           ? {
+              companyId: req.user.companyId,
               terminalId: req.user.terminalId,
             }
-          : {},
+          : { companyId: req.user.companyId },
     });
   }
 

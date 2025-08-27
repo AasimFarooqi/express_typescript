@@ -14,7 +14,7 @@ export class ManagerVehicleController extends BaseController {
 
   createVehicle = async (
     req: TypedRequestBody<{
-      data: Omit<Vehicle, 'createdAt' | 'id' | 'updatedAt'>;
+      data: Omit<Vehicle, 'createdAt' | 'id' | 'terminalId' | 'updatedAt'>;
     }>,
     res: Response,
     next: NextFunction,
@@ -48,11 +48,15 @@ export class ManagerVehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.vehicleId) {
+      if (
+        !req.user.companyId ||
+        !req.params.vehicleId ||
+        !req.user.terminalId
+      ) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Vehicle id not found',
+          'Company/Vehicle/Terminal id not found',
           undefined,
           401,
         );
@@ -86,11 +90,15 @@ export class ManagerVehicleController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.vehicleId) {
+      if (
+        !req.user.companyId ||
+        !req.params.vehicleId ||
+        !req.user.terminalId
+      ) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Vehicle id not found',
+          'Company/Vehicle/Terminal id not found',
           undefined,
           401,
         );
@@ -99,7 +107,22 @@ export class ManagerVehicleController extends BaseController {
       const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
-      return await this.vehicleService.getVehicleById(vehicleId, companyId);
+      const getVehicle = await this.vehicleService.getVehicleById(
+        vehicleId,
+        companyId,
+      );
+
+      if (req.user.terminalId !== getVehicle.terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Terminal mismatch, request denied',
+          undefined,
+          401,
+        );
+      }
+
+      return getVehicle;
     });
   };
 

@@ -3,6 +3,7 @@ import type { Driver } from '@prisma/client';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { Prisma, PrismaClient } from '@prisma/client';
+import { Request } from 'express';
 
 const prisma = new PrismaClient();
 
@@ -72,7 +73,7 @@ export class DriverService {
     return driver;
   }
 
-  async listDrivers(companyId: number) {
+  async listDrivers(req: Request) {
     return await prisma.driver.findMany({
       select: {
         createdAt: true,
@@ -87,7 +88,13 @@ export class DriverService {
           },
         },
       },
-      where: { companyId },
+      where:
+        req.user.roleId === 3
+          ? {
+              companyId: req.user.companyId,
+              terminalId: req.user.terminalId,
+            }
+          : { companyId: req.user.companyId },
     });
   }
 

@@ -66,16 +66,6 @@ export class DriverController extends BaseController {
 
         const hashedPassword = await bcrypt.hash(req.body.data.password, 12);
 
-        if (!hashedPassword) {
-          throw new AppError(
-            ErrorCode.MISSING_REQUIRED_FIELD,
-            true,
-            'Password not found',
-            undefined,
-            422,
-          );
-        }
-
         const companyId = getCompany.id;
         const userData = {
           companyId: getCompany.id,
@@ -194,8 +184,7 @@ export class DriverController extends BaseController {
         );
       }
 
-      const companyId = req.user.companyId;
-      return await this.driverService.listDrivers(companyId);
+      return await this.driverService.listDrivers(req);
     });
   };
 
@@ -208,11 +197,11 @@ export class DriverController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.user.userId) {
+      if (!req.user.companyId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/User id not found',
+          'Company id not found',
           undefined,
           401,
         );
@@ -220,8 +209,14 @@ export class DriverController extends BaseController {
 
       return await prisma.$transaction(async (tx) => {
         const companyId = req.user.companyId;
-        const getUser = await this.userService.getUserById(
+        const getDriver = await this.driverService.getDriverById(
           req.user.userId,
+          companyId,
+          tx,
+        );
+
+        const getUser = await this.userService.getUserById(
+          getDriver.userId,
           companyId,
           tx,
         );
@@ -238,18 +233,7 @@ export class DriverController extends BaseController {
           timezone: req.body.data.timezone ?? getUser.timezone,
         };
 
-        await this.userService.updateUser(
-          req.user.userId,
-          companyId,
-          userData,
-          tx,
-        );
-
-        const getDriver = await this.driverService.getDriverById(
-          req.user.userId,
-          companyId,
-          tx,
-        );
+        await this.userService.updateUser(getUser.id, companyId, userData, tx);
 
         const driverData = {
           abstractFilePath:
