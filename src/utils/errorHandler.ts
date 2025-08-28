@@ -52,8 +52,8 @@ export function ErrorHandler(error: unknown, context: string) {
     const appError = new AppError(
       ErrorCode.S3_ERROR,
       true,
+      error.name,
       error.message,
-      error.$fault,
       error.$metadata.httpStatusCode ?? 500,
     );
 
@@ -61,8 +61,8 @@ export function ErrorHandler(error: unknown, context: string) {
       {
         code: error.$fault,
         context,
-        details: error.name,
-        message: error.message,
+        details: error.message,
+        message: error.name,
         stack: error.stack,
         statusCode: error.$metadata.httpStatusCode,
       },

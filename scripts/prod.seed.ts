@@ -9,7 +9,7 @@ async function main() {
   const companyCount = await prisma.company.count();
 
   if (userCount === 0 && roleCount === 0 && companyCount === 0) {
-    // Create development test user and roles and company
+    // Create prod test user and roles and company
     const company = await prisma.company.create({
       data: {
         name: 'Viver Tech',
@@ -26,42 +26,68 @@ async function main() {
       prisma.role.create({
         data: {
           id: 2,
-          name: 'Site Admin',
+          name: 'Admin',
         },
       }),
       prisma.role.create({
         data: {
           id: 3,
-          name: 'Driver',
+          name: 'Manager',
         },
       }),
       prisma.role.create({
         data: {
           id: 4,
-          name: 'Client Admin',
-        },
-      }),
-      prisma.role.create({
-        data: {
-          id: 5,
-          name: 'Client User',
+          name: 'Driver',
         },
       }),
     ]);
 
-    const hashedPassword = await bcrypt.hash('Password123!', 12);
-    const user = prisma.user.create({
-      data: {
-        companyId: company.id,
-        email: 'superuser@superuser.com',
-        firstName: 'Super',
-        lastName: 'User',
-        passwordHash: hashedPassword,
-        roleId: 1,
-      },
-    });
+    const hashedPassword = await bcrypt.hash('12345678', 12);
+    const users = await Promise.all([
+      prisma.user.create({
+        data: {
+          companyId: company.id,
+          email: 'superAdmin@superAdmin.com',
+          firstName: 'Super',
+          lastName: 'User',
+          passwordHash: hashedPassword,
+          roleId: 1,
+        },
+      }),
+      prisma.user.create({
+        data: {
+          companyId: company.id,
+          email: 'admin@admin.com',
+          firstName: 'Admin',
+          lastName: 'User',
+          passwordHash: hashedPassword,
+          roleId: 2,
+        },
+      }),
+      prisma.user.create({
+        data: {
+          companyId: company.id,
+          email: 'manager@manager.com',
+          firstName: 'Manager',
+          lastName: 'User',
+          passwordHash: hashedPassword,
+          roleId: 3,
+        },
+      }),
+      prisma.user.create({
+        data: {
+          companyId: company.id,
+          email: 'driver@driver.com',
+          firstName: 'driver',
+          lastName: 'User',
+          passwordHash: hashedPassword,
+          roleId: 4,
+        },
+      }),
+    ]);
 
-    console.log('Development seed completed:', [user, roles]);
+    console.log('Development seed completed:', [users, roles]);
   } else {
     console.log('Skipping production seed - data already exists');
   }

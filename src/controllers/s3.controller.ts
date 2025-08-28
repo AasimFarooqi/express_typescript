@@ -11,14 +11,14 @@ export class S3Controller extends BaseController {
 
   check = async (req: Request, res: Response, next: NextFunction) => {
     await this.handleRequest(req, res, next, async () => {
-      const key: string = req.params.key;
+      const key = req.query.key as string;
       return await this.s3Service.isFileAvailable(key);
     });
   };
 
   delete = async (req: Request, res: Response, next: NextFunction) => {
     await this.handleRequest(req, res, next, async () => {
-      const key: string = req.params.key;
+      const key = req.query.key as string;
       return await this.s3Service.deleteFile(key);
     });
   };

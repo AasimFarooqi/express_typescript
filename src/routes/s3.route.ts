@@ -18,7 +18,7 @@ router.post(
   fileHandler,
   s3Controller.upload,
 );
-router.get('/check/:key', requireAuth, s3Controller.check);
-router.delete('/delete/:key', requireAuth, s3Controller.delete);
+router.get('/check', requireAuth, s3Controller.check);
+router.delete('/delete', requireAuth, s3Controller.delete);
 
 export default router;
