@@ -24,7 +24,7 @@ import 'dotenv/config';
 
 const app = express();
 
-// app.set('trust proxy', 1); /* Only to be used if behind proxy */
+app.set('trust proxy', 1); /* Only to be used if behind proxy */
 
 const setupMiddleware = (app: express.Application) => {
   // Security
