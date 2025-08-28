@@ -26,7 +26,7 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         tsconfigRootDir: import.meta.dirname,
-        project: ['./tsconfig.eslint.json'],
+        project: ['./tsconfig.scripts.json'],
       },
     },
   },
