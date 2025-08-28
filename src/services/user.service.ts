@@ -42,6 +42,29 @@ export class UserService {
     });
   }
 
+  async getImageUrlById(
+    id: number,
+    companyId: number,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ) {
+    const user = await tx.user.findFirst({
+      select: { image: true },
+      where: { companyId, id },
+    });
+
+    if (!user) {
+      throw new AppError(
+        ErrorCode.NOT_FOUND,
+        true,
+        'User not found',
+        undefined,
+        404,
+      );
+    }
+
+    return user.image;
+  }
+
   async getUserById(
     id: number,
     companyId: number,

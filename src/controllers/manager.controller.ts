@@ -2,6 +2,7 @@ import type { TypedRequestBody } from '#@types/express/index.js';
 import type { User } from '@prisma/client';
 
 import { BaseController } from '#controllers/base.controller.js';
+import { S3Service } from '#services/s3.service.js';
 import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
@@ -9,7 +10,10 @@ import bcrypt from 'bcryptjs';
 import { NextFunction, Request, Response } from 'express';
 
 export class ManagerController extends BaseController {
-  constructor(private userService: UserService) {
+  constructor(
+    private userService: UserService,
+    private s3Service: S3Service,
+  ) {
     super();
   }
 
@@ -82,6 +86,45 @@ export class ManagerController extends BaseController {
       const managerId = Number(req.params.managerId);
 
       return await this.userService.deleteUser(managerId, companyId);
+    });
+  };
+
+  deleteManagerImage = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId || !req.params.managerId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/Manager id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      const managerId = Number(req.params.managerId);
+      const imageUrl = await this.userService.getImageUrlById(
+        managerId,
+        companyId,
+      );
+
+      if (!imageUrl) {
+        throw new AppError(
+          ErrorCode.NOT_FOUND,
+          true,
+          'No image URL found for the manager',
+          undefined,
+          404,
+        );
+      }
+
+      await this.userService.updateUser(managerId, companyId, { image: null });
+
+      return await this.s3Service.deleteFile(imageUrl);
     });
   };
 

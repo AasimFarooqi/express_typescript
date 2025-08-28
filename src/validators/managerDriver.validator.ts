@@ -31,7 +31,7 @@ export const createManagerDriverSchema = z.object({
         .nullable()
         .optional()
         .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Current vehicle ID must be a positive number',
+          error: 'Current vehicle Id must be a positive number',
         }),
       email: z.email({ error: 'Invalid email address' }),
       firstName: z.string().min(1, { error: 'First name is required' }),

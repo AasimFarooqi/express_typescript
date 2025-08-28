@@ -1,6 +1,7 @@
 import { ManagerController } from '#controllers/manager.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
+import { S3Service } from '#services/s3.service.js';
 import { UserService } from '#services/user.service.js';
 import {
   createUserSchema,
@@ -11,7 +12,8 @@ import { Router } from 'express';
 const router = Router();
 
 const userService = new UserService();
-const managerController = new ManagerController(userService);
+const s3Service = new S3Service();
+const managerController = new ManagerController(userService, s3Service);
 
 router.post(
   '/create-manager',
@@ -35,6 +37,11 @@ router.get(
   '/get-manager/:managerId',
   requireAuth,
   managerController.getManagerById,
+);
+router.delete(
+  '/delete-manager-image/:managerId',
+  requireAuth,
+  managerController.deleteManagerImage,
 );
 
 export default router;
