@@ -13,6 +13,7 @@ model Vehicle {
   terminalId            Int?
   type                  VehicleType?  @relation(fields: [typeId], references: [id])
   typeId                Int?
+  image                 String?
   make                  String
   model                 String
   year                  Int
