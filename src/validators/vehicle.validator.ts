@@ -27,8 +27,27 @@ export const createVehicleSchema = z.object({
             error: 'CVSE inspection expiry must be a valid date',
           },
         ),
-
       fuelType: z.string().min(1, { error: 'Fuel type is required' }),
+
+      image: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Image must be a non-empty string',
+            },
+          ),
+      ),
       insuranceExpiry: z
         .string()
         .pipe(z.coerce.date())
@@ -139,6 +158,25 @@ export const updateVehicleSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Fuel type must be a non-empty string',
         }),
+      image: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Image must be a non-empty string',
+            },
+          ),
+      ),
       insuranceExpiry: z
         .string()
         .pipe(z.coerce.date())
