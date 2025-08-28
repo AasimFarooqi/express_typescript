@@ -112,16 +112,6 @@ export class ManagerController extends BaseController {
         companyId,
       );
 
-      if (!imageUrl) {
-        throw new AppError(
-          ErrorCode.NOT_FOUND,
-          true,
-          'No image URL found for the manager',
-          undefined,
-          404,
-        );
-      }
-
       await this.userService.updateUser(managerId, companyId, { image: null });
 
       return await this.s3Service.deleteFile(imageUrl);

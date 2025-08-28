@@ -52,11 +52,11 @@ export class UserService {
       where: { companyId, id },
     });
 
-    if (!user) {
+    if (!user?.image) {
       throw new AppError(
         ErrorCode.NOT_FOUND,
         true,
-        'User not found',
+        "User and it's image not found",
         undefined,
         404,
       );

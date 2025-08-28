@@ -73,6 +73,44 @@ export class DriverService {
     return driver;
   }
 
+  async getImageUrlById(
+    id: number,
+    companyId: number,
+    tx: Prisma.TransactionClient | PrismaClient = prisma,
+  ): Promise<[string, number]> {
+    const driver = await tx.driver.findFirst({
+      select: { userId: true },
+      where: { companyId, id },
+    });
+
+    if (!driver) {
+      throw new AppError(
+        ErrorCode.NOT_FOUND,
+        true,
+        'Driver not found',
+        undefined,
+        404,
+      );
+    }
+
+    const user = await tx.user.findFirst({
+      select: { id: true, image: true },
+      where: { companyId, id: driver.userId },
+    });
+
+    if (!user?.image) {
+      throw new AppError(
+        ErrorCode.NOT_FOUND,
+        true,
+        "User and it's image not found",
+        undefined,
+        404,
+      );
+    }
+
+    return [user.image, user.id];
+  }
+
   async listDrivers(req: Request) {
     return await prisma.driver.findMany({
       include: {

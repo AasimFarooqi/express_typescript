@@ -4,6 +4,7 @@ import type { Driver, User } from '@prisma/client';
 import { BaseController } from '#controllers/base.controller.js';
 import { CompanyService } from '#services/company.service.js';
 import { DriverService } from '#services/driver.service.js';
+import { S3Service } from '#services/s3.service.js';
 import { UserService } from '#services/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
@@ -18,6 +19,7 @@ export class DriverController extends BaseController {
     private driverService: DriverService,
     private userService: UserService,
     private companyService: CompanyService,
+    private s3Service: S3Service,
   ) {
     super();
   }
@@ -142,6 +144,45 @@ export class DriverController extends BaseController {
           tx,
         );
       });
+    });
+  };
+
+  deleteDriverImage = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId || !req.params.driverId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/Driver id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      const driverId = Number(req.params.driverId);
+      const [imageUrl, userId] = await this.driverService.getImageUrlById(
+        driverId,
+        companyId,
+      );
+
+      if (!imageUrl) {
+        throw new AppError(
+          ErrorCode.NOT_FOUND,
+          true,
+          'No image URL found for the driver',
+          undefined,
+          404,
+        );
+      }
+
+      await this.userService.updateUser(userId, companyId, { image: null });
+
+      return await this.s3Service.deleteFile(imageUrl);
     });
   };
 

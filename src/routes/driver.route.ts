@@ -3,6 +3,7 @@ import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
 import { CompanyService } from '#services/company.service.js';
 import { DriverService } from '#services/driver.service.js';
+import { S3Service } from '#services/s3.service.js';
 import { UserService } from '#services/user.service.js';
 import {
   createDriverSchema,
@@ -15,10 +16,12 @@ const router = Router();
 const driverService = new DriverService();
 const userService = new UserService();
 const companyService = new CompanyService();
+const s3Service = new S3Service();
 const driverController = new DriverController(
   driverService,
   userService,
   companyService,
+  s3Service,
 );
 
 router.post(
@@ -43,6 +46,11 @@ router.get(
   '/get-driver/:driverId',
   requireAuth,
   driverController.getDriverById,
+);
+router.delete(
+  '/delete-driver-image/:driverId',
+  requireAuth,
+  driverController.deleteDriverImage,
 );
 
 export default router;
