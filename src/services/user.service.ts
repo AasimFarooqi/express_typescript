@@ -70,16 +70,6 @@ export class UserService {
 
   async listUsers(companyId: number, roleId: number) {
     return await prisma.user.findMany({
-      select: {
-        companyId: true,
-        createdAt: true,
-        email: true,
-        firstName: true,
-        id: true,
-        lastName: true,
-        roleId: true,
-        updatedAt: true,
-      },
       where: { companyId, roleId },
     });
   }

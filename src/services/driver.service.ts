@@ -75,18 +75,8 @@ export class DriverService {
 
   async listDrivers(req: Request) {
     return await prisma.driver.findMany({
-      select: {
-        createdAt: true,
-        id: true,
-        licenseNumber: true,
-        updatedAt: true,
-        user: {
-          select: {
-            firstName: true,
-            id: true,
-            lastName: true,
-          },
-        },
+      include: {
+        user: true,
       },
       where:
         req.user.roleId === 3

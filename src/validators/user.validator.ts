@@ -91,13 +91,25 @@ export const updateUserSchema = z.object({
         .refine((val) => val === undefined || val === null || val.length > 0, {
           error: 'First name be a non-empty string',
         }),
-      image: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
-          error: 'Image be a non-empty string',
-        }),
+      image: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Image must be a non-empty string',
+            },
+          ),
+      ),
       isActive: z.boolean().optional(),
       lastLogin: z
         .string()

@@ -75,18 +75,7 @@ export class TerminalService {
   }
 
   async listTerminals() {
-    return await prisma.terminal.findMany({
-      select: {
-        address: true,
-        city: true,
-        companyId: true,
-        id: true,
-        isActive: true,
-        name: true,
-        postalCode: true,
-        province: true,
-      },
-    });
+    return await prisma.terminal.findMany({});
   }
 
   async updateTerminal(id: number, companyId: number, data: Partial<Terminal>) {
