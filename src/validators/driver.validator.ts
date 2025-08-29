@@ -3,13 +3,25 @@ import { z } from 'zod';
 export const createDriverSchema = z.object({
   body: z.object({
     data: z.object({
-      abstractFilePath: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Abstract file path must be a non-empty string',
-        }),
+      abstractFilePath: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || val.length > 0,
+            {
+              error: 'Abstract file path must be a non-empty string',
+            },
+          ),
+      ),
       currentStatus: z
         .enum(
           [
@@ -35,19 +47,40 @@ export const createDriverSchema = z.object({
         }),
       email: z.email({ error: 'Invalid email address' }),
       firstName: z.string().min(1, { error: 'First name is required' }),
-      hireDate: z
-        .string()
-        .pipe(z.coerce.date())
-        .refine((val) => !isNaN(val.getTime()), {
-          error: 'Hire date must be a valid date',
-        }),
-      image: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Image must be a non-empty string',
-        }),
+      hireDate: z.preprocess(
+        (val) => {
+          if (val === '' || val === null || val === undefined) {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z.coerce
+          .date()
+          .nullable()
+          .refine((val) => val === null || !isNaN(val.getTime()), {
+            error: 'Hire date must be a valid date',
+          }),
+      ),
+      image: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Image must be a non-empty string',
+            },
+          ),
+      ),
       isActive: z.boolean().nullable().optional(),
       lastLogin: z
         .string()
@@ -106,13 +139,25 @@ export const createDriverSchema = z.object({
 export const updateDriverSchema = z.object({
   body: z.object({
     data: z.strictObject({
-      abstractFilePath: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Abstract file path must be a non-empty string',
-        }),
+      abstractFilePath: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || val.length > 0,
+            {
+              error: 'Abstract file path must be a non-empty string',
+            },
+          ),
+      ),
       currentStatus: z
         .enum(
           [
@@ -150,24 +195,40 @@ export const updateDriverSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'First name must be a non-empty string',
         }),
-      hireDate: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
+      hireDate: z.preprocess(
+        (val) => {
+          if (val === '' || val === null || val === undefined) {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z.coerce
+          .date()
+          .nullable()
+          .refine((val) => val === null || !isNaN(val.getTime()), {
             error: 'Hire date must be a valid date',
-          },
-        ),
-      image: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Image must be a non-empty string',
-        }),
+          }),
+      ),
+      image: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          } else {
+            return val;
+          }
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Image must be a non-empty string',
+            },
+          ),
+      ),
       isActive: z.boolean().nullable().optional(),
       lastLogin: z
         .string()
