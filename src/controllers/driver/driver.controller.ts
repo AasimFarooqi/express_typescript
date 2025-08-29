@@ -131,27 +131,14 @@ export class DriverController extends BaseController {
       const driverId = Number(req.params.driverId);
 
       const imageUrl = await prisma.$transaction(async (tx) => {
-        const getDriver = await this.driverService.getDriverById(
-          driverId,
-          companyId,
-          tx,
-        );
-
         const [imageUrl, userId] = await this.driverService.getImageUrlById(
           driverId,
           companyId,
           tx,
         );
 
-        await this.userService.updateUser(
-          userId,
-          companyId,
-          { image: null },
-          tx,
-        );
-
         await this.driverService.deleteDriver(driverId, companyId, tx);
-        await this.userService.deleteUser(getDriver.userId, companyId, tx);
+        await this.userService.deleteUser(userId, companyId, tx);
 
         return imageUrl;
       });

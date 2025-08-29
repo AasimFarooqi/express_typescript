@@ -85,7 +85,15 @@ export class ManagerController extends BaseController {
       const companyId = req.user.companyId;
       const managerId = Number(req.params.managerId);
 
-      return await this.userService.deleteUser(managerId, companyId);
+      const imageUrl = await this.userService.getImageUrlById(
+        managerId,
+        companyId,
+      );
+
+      await this.userService.deleteUser(managerId, companyId);
+      await this.s3Service.deleteFile(imageUrl);
+
+      return 'Manager deleted successfully';
     });
   };
 
