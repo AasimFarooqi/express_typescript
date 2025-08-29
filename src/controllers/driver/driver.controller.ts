@@ -130,20 +130,35 @@ export class DriverController extends BaseController {
       const companyId = req.user.companyId;
       const driverId = Number(req.params.driverId);
 
-      return await prisma.$transaction(async (tx) => {
+      const imageUrl = await prisma.$transaction(async (tx) => {
         const getDriver = await this.driverService.getDriverById(
           driverId,
           companyId,
           tx,
         );
 
-        await this.driverService.deleteDriver(driverId, companyId, tx);
-        return await this.userService.deleteUser(
-          getDriver.userId,
+        const [imageUrl, userId] = await this.driverService.getImageUrlById(
+          driverId,
           companyId,
           tx,
         );
+
+        await this.userService.updateUser(
+          userId,
+          companyId,
+          { image: null },
+          tx,
+        );
+
+        await this.driverService.deleteDriver(driverId, companyId, tx);
+        await this.userService.deleteUser(getDriver.userId, companyId, tx);
+
+        return imageUrl;
       });
+
+      await this.s3Service.deleteFile(imageUrl);
+
+      return 'Driver deleted successfully';
     });
   };
 
@@ -169,16 +184,6 @@ export class DriverController extends BaseController {
         driverId,
         companyId,
       );
-
-      if (!imageUrl) {
-        throw new AppError(
-          ErrorCode.NOT_FOUND,
-          true,
-          'No image URL found for the driver',
-          undefined,
-          404,
-        );
-      }
 
       await this.userService.updateUser(userId, companyId, { image: null });
 
