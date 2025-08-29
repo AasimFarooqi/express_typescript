@@ -143,7 +143,9 @@ export class DriverController extends BaseController {
         return imageUrl;
       });
 
-      await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        await this.s3Service.deleteFile(imageUrl);
+      }
 
       return 'Driver deleted successfully';
     });
@@ -174,7 +176,11 @@ export class DriverController extends BaseController {
 
       await this.userService.updateUser(userId, companyId, { image: null });
 
-      return await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        return await this.s3Service.deleteFile(imageUrl);
+      }
+
+      return 'No image to delete';
     });
   };
 

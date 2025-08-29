@@ -151,7 +151,9 @@ export class ManagerDriverController extends BaseController {
         return imageUrl;
       });
 
-      await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        await this.s3Service.deleteFile(imageUrl);
+      }
 
       return 'Driver deleted successfully';
     });

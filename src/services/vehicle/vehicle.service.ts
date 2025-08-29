@@ -28,17 +28,17 @@ export class VehicleService {
   async getImageUrlById(
     id: number,
     companyId: number,
-  ): Promise<[string, null | number]> {
+  ): Promise<[null | string, null | number]> {
     const vehicle = await prisma.vehicle.findFirst({
       select: { image: true, terminalId: true },
       where: { companyId, id },
     });
 
-    if (!vehicle?.image) {
+    if (!vehicle) {
       throw new AppError(
         ErrorCode.NOT_FOUND,
         true,
-        'Vehicle and its image not found',
+        'Vehicle not found',
         undefined,
         404,
       );

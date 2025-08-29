@@ -77,7 +77,7 @@ export class DriverService {
     id: number,
     companyId: number,
     tx: Prisma.TransactionClient | PrismaClient = prisma,
-  ): Promise<[string, number, null | number]> {
+  ): Promise<[null | string, number, null | number]> {
     const driver = await tx.driver.findFirst({
       select: { userId: true },
       where: { companyId, id },
@@ -93,16 +93,17 @@ export class DriverService {
       );
     }
 
+    console.log(driver.userId);
     const user = await tx.user.findFirst({
       select: { id: true, image: true, terminalId: true },
       where: { companyId, id: driver.userId },
     });
 
-    if (!user?.image) {
+    if (!user) {
       throw new AppError(
         ErrorCode.NOT_FOUND,
         true,
-        "User and it's image not found",
+        'User not found',
         undefined,
         404,
       );

@@ -85,7 +85,9 @@ export class ManagerVehicleController extends BaseController {
       }
 
       await this.vehicleService.deleteVehicle(vehicleId, companyId);
-      await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        await this.s3Service.deleteFile(imageUrl);
+      }
 
       return 'vehicle deleted successfully';
     });

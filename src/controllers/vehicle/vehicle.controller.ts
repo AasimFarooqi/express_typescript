@@ -69,7 +69,9 @@ export class VehicleController extends BaseController {
       );
 
       await this.vehicleService.deleteVehicle(vehicleId, companyId);
-      await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        await this.s3Service.deleteFile(imageUrl);
+      }
 
       return 'vehicle deleted successfully';
     });
@@ -102,7 +104,11 @@ export class VehicleController extends BaseController {
         image: null,
       });
 
-      return await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        return await this.s3Service.deleteFile(imageUrl);
+      }
+
+      return 'No image to delete';
     });
   };
 

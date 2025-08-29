@@ -91,7 +91,9 @@ export class ManagerController extends BaseController {
       );
 
       await this.userService.deleteUser(managerId, companyId);
-      await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        await this.s3Service.deleteFile(imageUrl);
+      }
 
       return 'Manager deleted successfully';
     });
@@ -122,7 +124,11 @@ export class ManagerController extends BaseController {
 
       await this.userService.updateUser(managerId, companyId, { image: null });
 
-      return await this.s3Service.deleteFile(imageUrl);
+      if (imageUrl) {
+        return await this.s3Service.deleteFile(imageUrl);
+      }
+
+      return 'No image to delete';
     });
   };
 

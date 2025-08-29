@@ -1,7 +1,9 @@
 import type { File, UploadedFile } from '#@types/index.js';
 
+import logger from '#config/logger.js';
 import {
   DeleteObjectCommand,
+  DeleteObjectsCommand,
   HeadObjectCommand,
   PutObjectCommand,
   S3Client,
@@ -36,6 +38,29 @@ export class S3Service {
     }
 
     return 'File deletion failed';
+  }
+
+  async deleteManyFiles(keys: { key: string }[]) {
+    const deleted = await this.s3Client.send(
+      new DeleteObjectsCommand({
+        Bucket: process.env.HPDS_AWS_BUCKET,
+        Delete: {
+          Objects: keys.map(({ key }) => ({ Key: key })),
+          Quiet: false,
+        },
+      }),
+    );
+
+    if (deleted.Errors) {
+      deleted.Errors.map((error) => {
+        logger.warn(
+          `${error.Key ?? ''} could not be deleted - ${error.Code ?? ''}`,
+        );
+      });
+    }
+
+    // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+    return `${deleted.Deleted?.length} files deleted.`;
   }
 
   async isFileAvailable(key: string): Promise<string> {

@@ -7,9 +7,8 @@ export const createDriverSchema = z.object({
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -66,9 +65,8 @@ export const createDriverSchema = z.object({
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -112,17 +110,23 @@ export const createDriverSchema = z.object({
         .refine((val) => val === null || val === undefined || val.length > 0, {
           error: 'Phone must be a non-empty string',
         }),
-      sinExpiry: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'SIN expiry must be a valid date',
-          },
-        ),
+      sinExpiry: z.preprocess(
+        (val) => {
+          if (val === '' || val === null || val === undefined) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .union([z.coerce.date(), z.null()])
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              message: 'SIN expiry must be a valid date',
+            },
+          ),
+      ),
       sinNumber: z.string().min(1, { error: 'SIN number is required' }),
       terminalId: z.number({ error: 'Terminal Id is required' }),
       timezone: z
@@ -143,9 +147,8 @@ export const updateDriverSchema = z.object({
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -214,9 +217,8 @@ export const updateDriverSchema = z.object({
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
