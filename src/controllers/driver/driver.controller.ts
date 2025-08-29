@@ -249,7 +249,7 @@ export class DriverController extends BaseController {
       return await prisma.$transaction(async (tx) => {
         const companyId = req.user.companyId;
         const getDriver = await this.driverService.getDriverById(
-          req.user.userId,
+          req.body.id,
           companyId,
           tx,
         );
