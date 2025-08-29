@@ -56,7 +56,7 @@ export class UserService {
       throw new AppError(
         ErrorCode.NOT_FOUND,
         true,
-        "User and it's image not found",
+        'User and its image not found',
         undefined,
         404,
       );

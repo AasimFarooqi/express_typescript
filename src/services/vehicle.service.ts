@@ -25,6 +25,25 @@ export class VehicleService {
     });
   }
 
+  async getImageUrlById(id: number, companyId: number) {
+    const vehicle = await prisma.vehicle.findFirst({
+      select: { image: true },
+      where: { companyId, id },
+    });
+
+    if (!vehicle?.image) {
+      throw new AppError(
+        ErrorCode.NOT_FOUND,
+        true,
+        'Vehicle and its image not found',
+        undefined,
+        404,
+      );
+    }
+
+    return vehicle.image;
+  }
+
   async getVehicleById(id: number, companyId: number) {
     const vehicle = await prisma.vehicle.findFirst({
       include: {
@@ -69,6 +88,7 @@ export class VehicleService {
         cvseInspectionExpiry: true,
         fuelType: true,
         id: true,
+        image: true,
         insuranceExpiry: true,
         insurancePolicyNumber: true,
         isActive: true,
