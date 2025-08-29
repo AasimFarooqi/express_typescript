@@ -63,7 +63,7 @@ export class VehicleController extends BaseController {
       const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
-      const imageUrl = await this.vehicleService.getImageUrlById(
+      const [imageUrl] = await this.vehicleService.getImageUrlById(
         vehicleId,
         companyId,
       );
@@ -93,7 +93,7 @@ export class VehicleController extends BaseController {
 
       const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
-      const imageUrl = await this.vehicleService.getImageUrlById(
+      const [imageUrl] = await this.vehicleService.getImageUrlById(
         vehicleId,
         companyId,
       );

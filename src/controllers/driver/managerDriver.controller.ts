@@ -4,6 +4,7 @@ import type { Driver, User } from '@prisma/client';
 import { BaseController } from '#controllers/base.controller.js';
 import { CompanyService } from '#services/company.service.js';
 import { DriverService } from '#services/driver/driver.service.js';
+import { S3Service } from '#services/s3.service.js';
 import { UserService } from '#services/user/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
@@ -18,6 +19,7 @@ export class ManagerDriverController extends BaseController {
     private driverService: DriverService,
     private userService: UserService,
     private companyService: CompanyService,
+    private s3Service: S3Service,
   ) {
     super();
   }
@@ -129,14 +131,11 @@ export class ManagerDriverController extends BaseController {
       const companyId = req.user.companyId;
       const driverId = Number(req.params.driverId);
 
-      return await prisma.$transaction(async (tx) => {
-        const getDriver = await this.driverService.getDriverById(
-          driverId,
-          companyId,
-          tx,
-        );
+      const imageUrl = await prisma.$transaction(async (tx) => {
+        const [imageUrl, userId, terminalId] =
+          await this.driverService.getImageUrlById(driverId, companyId, tx);
 
-        if (req.user.terminalId !== getDriver.terminalId) {
+        if (req.user.terminalId !== terminalId) {
           throw new AppError(
             ErrorCode.UNAUTHORIZED,
             true,
@@ -147,12 +146,14 @@ export class ManagerDriverController extends BaseController {
         }
 
         await this.driverService.deleteDriver(driverId, companyId, tx);
-        return await this.userService.deleteUser(
-          getDriver.userId,
-          companyId,
-          tx,
-        );
+        await this.userService.deleteUser(userId, companyId, tx);
+
+        return imageUrl;
       });
+
+      await this.s3Service.deleteFile(imageUrl);
+
+      return 'Driver deleted successfully';
     });
   };
 

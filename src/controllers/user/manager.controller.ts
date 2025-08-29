@@ -85,7 +85,7 @@ export class ManagerController extends BaseController {
       const companyId = req.user.companyId;
       const managerId = Number(req.params.managerId);
 
-      const imageUrl = await this.userService.getImageUrlById(
+      const [imageUrl] = await this.userService.getImageUrlById(
         managerId,
         companyId,
       );
@@ -115,7 +115,7 @@ export class ManagerController extends BaseController {
 
       const companyId = req.user.companyId;
       const managerId = Number(req.params.managerId);
-      const imageUrl = await this.userService.getImageUrlById(
+      const [imageUrl] = await this.userService.getImageUrlById(
         managerId,
         companyId,
       );

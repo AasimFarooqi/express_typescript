@@ -77,7 +77,7 @@ export class DriverService {
     id: number,
     companyId: number,
     tx: Prisma.TransactionClient | PrismaClient = prisma,
-  ): Promise<[string, number]> {
+  ): Promise<[string, number, null | number]> {
     const driver = await tx.driver.findFirst({
       select: { userId: true },
       where: { companyId, id },
@@ -94,7 +94,7 @@ export class DriverService {
     }
 
     const user = await tx.user.findFirst({
-      select: { id: true, image: true },
+      select: { id: true, image: true, terminalId: true },
       where: { companyId, id: driver.userId },
     });
 
@@ -108,7 +108,7 @@ export class DriverService {
       );
     }
 
-    return [user.image, user.id];
+    return [user.image, user.id, user.terminalId];
   }
 
   async listDrivers(req: Request) {

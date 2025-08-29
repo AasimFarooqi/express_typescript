@@ -2,13 +2,17 @@ import type { TypedRequestBody } from '#@types/express/index.js';
 import type { Vehicle } from '@prisma/client';
 
 import { BaseController } from '#controllers/base.controller.js';
+import { S3Service } from '#services/s3.service.js';
 import { VehicleService } from '#services/vehicle/vehicle.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { NextFunction, Request, Response } from 'express';
 
 export class ManagerVehicleController extends BaseController {
-  constructor(private vehicleService: VehicleService) {
+  constructor(
+    private vehicleService: VehicleService,
+    private s3Service: S3Service,
+  ) {
     super();
   }
 
@@ -65,12 +69,12 @@ export class ManagerVehicleController extends BaseController {
       const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
-      const getVehicle = await this.vehicleService.getVehicleById(
+      const [imageUrl, terminalId] = await this.vehicleService.getImageUrlById(
         vehicleId,
         companyId,
       );
 
-      if (req.user.terminalId !== getVehicle.terminalId) {
+      if (req.user.terminalId !== terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
@@ -80,7 +84,10 @@ export class ManagerVehicleController extends BaseController {
         );
       }
 
-      return await this.vehicleService.deleteVehicle(vehicleId, companyId);
+      await this.vehicleService.deleteVehicle(vehicleId, companyId);
+      await this.s3Service.deleteFile(imageUrl);
+
+      return 'vehicle deleted successfully';
     });
   };
 

@@ -46,9 +46,9 @@ export class UserService {
     id: number,
     companyId: number,
     tx: Prisma.TransactionClient | PrismaClient = prisma,
-  ) {
+  ): Promise<[string, null | number]> {
     const user = await tx.user.findFirst({
-      select: { image: true },
+      select: { image: true, terminalId: true },
       where: { companyId, id },
     });
 
@@ -62,7 +62,7 @@ export class UserService {
       );
     }
 
-    return user.image;
+    return [user.image, user.terminalId];
   }
 
   async getUserById(

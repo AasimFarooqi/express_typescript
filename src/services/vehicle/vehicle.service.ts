@@ -25,9 +25,12 @@ export class VehicleService {
     });
   }
 
-  async getImageUrlById(id: number, companyId: number) {
+  async getImageUrlById(
+    id: number,
+    companyId: number,
+  ): Promise<[string, null | number]> {
     const vehicle = await prisma.vehicle.findFirst({
-      select: { image: true },
+      select: { image: true, terminalId: true },
       where: { companyId, id },
     });
 
@@ -41,7 +44,7 @@ export class VehicleService {
       );
     }
 
-    return vehicle.image;
+    return [vehicle.image, vehicle.terminalId];
   }
 
   async getVehicleById(id: number, companyId: number) {
