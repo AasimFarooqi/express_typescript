@@ -63,7 +63,15 @@ export class VehicleController extends BaseController {
       const companyId = req.user.companyId;
       const vehicleId = Number(req.params.vehicleId);
 
-      return await this.vehicleService.deleteVehicle(vehicleId, companyId);
+      const imageUrl = await this.vehicleService.getImageUrlById(
+        vehicleId,
+        companyId,
+      );
+
+      await this.vehicleService.deleteVehicle(vehicleId, companyId);
+      await this.s3Service.deleteFile(imageUrl);
+
+      return 'vehicle deleted successfully';
     });
   };
 
