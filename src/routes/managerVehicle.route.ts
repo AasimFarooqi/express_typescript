@@ -1,6 +1,7 @@
 import { ManagerVehicleController } from '#controllers/vehicle/managerVehicle.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
+import { S3Service } from '#services/s3.service.js';
 import { VehicleService } from '#services/vehicle/vehicle.service.js';
 import {
   createManagerVehicleSchema,
@@ -11,7 +12,11 @@ import { Router } from 'express';
 const router = Router();
 
 const vehicleService = new VehicleService();
-const managerVehicleController = new ManagerVehicleController(vehicleService);
+const s3Service = new S3Service();
+const managerVehicleController = new ManagerVehicleController(
+  vehicleService,
+  s3Service,
+);
 
 router.post(
   '/create-vehicle',
