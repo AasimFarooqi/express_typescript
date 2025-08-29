@@ -2,7 +2,7 @@ import type { StringValue } from 'ms';
 
 import { JwtPayload, RefreshPayload } from '#@types/index.js';
 import logger from '#config/logger.js';
-import { UserService } from '#services/user.service.js';
+import { UserService } from '#services/user/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { NextFunction, Request, Response } from 'express';

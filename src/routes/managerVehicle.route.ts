@@ -1,7 +1,7 @@
-import { ManagerVehicleController } from '#controllers/managerVehicle.controller.js';
+import { ManagerVehicleController } from '#controllers/vehicle/managerVehicle.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
-import { VehicleService } from '#services/vehicle.service.js';
+import { VehicleService } from '#services/vehicle/vehicle.service.js';
 import {
   createManagerVehicleSchema,
   updateManagerVehicleSchema,

@@ -2,7 +2,7 @@ import type { TypedRequestBody } from '#@types/express/index.js';
 import type { User } from '@prisma/client';
 
 import { BaseController } from '#controllers/base.controller.js';
-import { UserService } from '#services/user.service.js';
+import { UserService } from '#services/user/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { NextFunction, Request, Response } from 'express';

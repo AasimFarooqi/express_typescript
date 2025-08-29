@@ -1,30 +1,24 @@
 import type { TypedRequestBody } from '#@types/express/index.js';
-import type { User } from '@prisma/client';
+import type { Vehicle } from '@prisma/client';
 
 import { BaseController } from '#controllers/base.controller.js';
 import { S3Service } from '#services/s3.service.js';
-import { UserService } from '#services/user.service.js';
+import { VehicleService } from '#services/vehicle/vehicle.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import bcrypt from 'bcryptjs';
 import { NextFunction, Request, Response } from 'express';
 
-export class ManagerController extends BaseController {
+export class VehicleController extends BaseController {
   constructor(
-    private userService: UserService,
+    private vehicleService: VehicleService,
     private s3Service: S3Service,
   ) {
     super();
   }
 
-  createManager = async (
+  createVehicle = async (
     req: TypedRequestBody<{
-      data: Omit<
-        User,
-        'createdAt' | 'id' | 'passwordHash' | 'tokenVersion' | 'updatedAt'
-      > & {
-        password?: string;
-      };
+      data: Omit<Vehicle, 'createdAt' | 'id' | 'updatedAt'>;
     }>,
     res: Response,
     next: NextFunction,
@@ -40,132 +34,106 @@ export class ManagerController extends BaseController {
         );
       }
 
-      if (!req.body.data.password) {
-        throw new AppError(
-          ErrorCode.BAD_REQUEST,
-          true,
-          'Password field is required',
-          undefined,
-          400,
-        );
-      }
-
-      const hashedPassword = await bcrypt.hash(req.body.data.password, 12);
-
-      delete req.body.data.password;
-
       const companyId = req.user.companyId;
       const data = {
         ...req.body.data,
         companyId: companyId,
-        passwordHash: hashedPassword,
-        roleId: 3,
       };
 
-      return await this.userService.createUser(data);
+      return await this.vehicleService.createVehicle(data);
     });
   };
 
-  deleteManager = async (
+  deleteVehicle = async (
     req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.managerId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Manager id not found',
+          'Company/Vehicle id not found',
           undefined,
           401,
         );
       }
 
       const companyId = req.user.companyId;
-      const managerId = Number(req.params.managerId);
+      const vehicleId = Number(req.params.vehicleId);
 
-      return await this.userService.deleteUser(managerId, companyId);
+      return await this.vehicleService.deleteVehicle(vehicleId, companyId);
     });
   };
 
-  deleteManagerImage = async (
+  deleteVehicleImage = async (
     req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.managerId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Manager id not found',
+          'Company/Vehicle id not found',
           undefined,
           401,
         );
       }
 
       const companyId = req.user.companyId;
-      const managerId = Number(req.params.managerId);
-      const imageUrl = await this.userService.getImageUrlById(
-        managerId,
+      const vehicleId = Number(req.params.vehicleId);
+      const imageUrl = await this.vehicleService.getImageUrlById(
+        vehicleId,
         companyId,
       );
 
-      await this.userService.updateUser(managerId, companyId, { image: null });
+      await this.vehicleService.updateVehicle(vehicleId, companyId, {
+        image: null,
+      });
 
       return await this.s3Service.deleteFile(imageUrl);
     });
   };
 
-  getManagerById = async (
+  getVehicleById = async (
     req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.managerId) {
+      if (!req.user.companyId || !req.params.vehicleId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Manager id not found',
+          'Company/Vehicle id not found',
           undefined,
           401,
         );
       }
 
       const companyId = req.user.companyId;
-      const managerId = Number(req.params.managerId);
+      const vehicleId = Number(req.params.vehicleId);
 
-      return await this.userService.getUserById(managerId, companyId);
+      return await this.vehicleService.getVehicleById(vehicleId, companyId);
     });
   };
 
-  listManagers = async (
+  listVehicles = async (
     req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
-        throw new AppError(
-          ErrorCode.UNAUTHORIZED,
-          true,
-          'Company id not found',
-          undefined,
-          401,
-        );
-      }
-
-      const companyId = req.user.companyId;
-      const roleId = 3;
-      return await this.userService.listUsers(companyId, roleId);
+      return await this.vehicleService.listVehicles(req);
     });
   };
 
-  updateManager = async (
+  updateVehicle = async (
     req: TypedRequestBody<{
-      data: Partial<User>;
+      data: Partial<Vehicle>;
       id: number;
     }>,
     res: Response,
@@ -183,11 +151,15 @@ export class ManagerController extends BaseController {
       }
 
       const companyId = req.user.companyId;
+      const data = {
+        ...req.body.data,
+        companyId: companyId,
+      };
 
-      return await this.userService.updateUser(
+      return await this.vehicleService.updateVehicle(
         req.body.id,
         companyId,
-        req.body.data,
+        data,
       );
     });
   };

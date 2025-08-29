@@ -1,7 +1,7 @@
-import { TerminalController } from '#controllers/terminal.controller.js';
+import { TerminalController } from '#controllers/terminal/terminal.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
-import { TerminalService } from '#services/terminal.service.js';
+import { TerminalService } from '#services/terminal/terminal.service.js';
 import {
   createTerminalSchema,
   updateTerminalSchema,

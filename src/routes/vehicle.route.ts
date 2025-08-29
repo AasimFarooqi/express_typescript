@@ -1,8 +1,8 @@
-import { VehicleController } from '#controllers/vehicle.controller.js';
+import { VehicleController } from '#controllers/vehicle/vehicle.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
 import { S3Service } from '#services/s3.service.js';
-import { VehicleService } from '#services/vehicle.service.js';
+import { VehicleService } from '#services/vehicle/vehicle.service.js';
 import {
   createVehicleSchema,
   updateVehicleSchema,

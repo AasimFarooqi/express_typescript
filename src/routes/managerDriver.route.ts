@@ -1,9 +1,9 @@
-import { ManagerDriverController } from '#controllers/managerDriver.controller.js';
+import { ManagerDriverController } from '#controllers/driver/managerDriver.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
 import { CompanyService } from '#services/company.service.js';
-import { DriverService } from '#services/driver.service.js';
-import { UserService } from '#services/user.service.js';
+import { DriverService } from '#services/driver/driver.service.js';
+import { UserService } from '#services/user/user.service.js';
 import {
   createManagerDriverSchema,
   updateManagerDriverSchema,

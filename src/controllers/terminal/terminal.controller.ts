@@ -2,7 +2,7 @@ import type { TypedRequestBody } from '#@types/express/index.js';
 import type { Terminal } from '@prisma/client';
 
 import { BaseController } from '#controllers/base.controller.js';
-import { TerminalService } from '#services/terminal.service.js';
+import { TerminalService } from '#services/terminal/terminal.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { NextFunction, Request, Response } from 'express';

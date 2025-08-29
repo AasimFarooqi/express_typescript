@@ -1,10 +1,10 @@
-import { DriverController } from '#controllers/driver.controller.js';
+import { DriverController } from '#controllers/driver/driver.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
 import { CompanyService } from '#services/company.service.js';
-import { DriverService } from '#services/driver.service.js';
+import { DriverService } from '#services/driver/driver.service.js';
 import { S3Service } from '#services/s3.service.js';
-import { UserService } from '#services/user.service.js';
+import { UserService } from '#services/user/user.service.js';
 import {
   createDriverSchema,
   updateDriverSchema,

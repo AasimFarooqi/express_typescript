@@ -1,8 +1,8 @@
-import { ManagerController } from '#controllers/manager.controller.js';
+import { ManagerController } from '#controllers/user/manager.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
 import { S3Service } from '#services/s3.service.js';
-import { UserService } from '#services/user.service.js';
+import { UserService } from '#services/user/user.service.js';
 import {
   createUserSchema,
   updateUserSchema,

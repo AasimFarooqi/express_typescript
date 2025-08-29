@@ -1,8 +1,8 @@
-import { UserController } from '#controllers/user.controller.js';
+import { UserController } from '#controllers/user/user.controller.js';
 import { requireAuth } from '#middleware/authMiddleware.js';
 import { cache } from '#middleware/cacheMiddleware.js';
 import { validateRequest } from '#middleware/validateRequest.js';
-import { UserService } from '#services/user.service.js';
+import { UserService } from '#services/user/user.service.js';
 import { updateUserSchema } from '#validators/user.validator.js';
 import { Router } from 'express';
 

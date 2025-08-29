@@ -3,9 +3,8 @@ import type { Driver, User } from '@prisma/client';
 
 import { BaseController } from '#controllers/base.controller.js';
 import { CompanyService } from '#services/company.service.js';
-import { DriverService } from '#services/driver.service.js';
-import { S3Service } from '#services/s3.service.js';
-import { UserService } from '#services/user.service.js';
+import { DriverService } from '#services/driver/driver.service.js';
+import { UserService } from '#services/user/user.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { PrismaClient } from '@prisma/client';
@@ -14,12 +13,11 @@ import { NextFunction, Request, Response } from 'express';
 
 const prisma = new PrismaClient();
 
-export class DriverController extends BaseController {
+export class ManagerDriverController extends BaseController {
   constructor(
     private driverService: DriverService,
     private userService: UserService,
     private companyService: CompanyService,
-    private s3Service: S3Service,
   ) {
     super();
   }
@@ -32,6 +30,7 @@ export class DriverController extends BaseController {
         | 'employeeId'
         | 'id'
         | 'passwordHash'
+        | 'terminalId'
         | 'tokenVersion'
         | 'updatedAt'
       > & { password: string };
@@ -40,11 +39,11 @@ export class DriverController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId || !req.user.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/Terminal id not found',
           undefined,
           401,
         );
@@ -80,7 +79,7 @@ export class DriverController extends BaseController {
           passwordHash: hashedPassword,
           phone: req.body.data.phone,
           roleId: 4,
-          terminalId: req.body.data.terminalId,
+          terminalId: req.user.terminalId,
           timezone: req.body.data.timezone ?? null,
         };
 
@@ -102,7 +101,7 @@ export class DriverController extends BaseController {
           licenseNumber: req.body.data.licenseNumber,
           sinExpiry: req.body.data.sinExpiry ?? null,
           sinNumber: req.body.data.sinNumber,
-          terminalId: req.body.data.terminalId,
+          terminalId: req.user.terminalId,
           userId: user.id,
         };
 
@@ -117,11 +116,11 @@ export class DriverController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.driverId) {
+      if (!req.user.companyId || !req.params.driverId || !req.user.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Driver id not found',
+          'Company/Driver/Terminal id not found',
           undefined,
           401,
         );
@@ -137,6 +136,16 @@ export class DriverController extends BaseController {
           tx,
         );
 
+        if (req.user.terminalId !== getDriver.terminalId) {
+          throw new AppError(
+            ErrorCode.UNAUTHORIZED,
+            true,
+            'Terminal mismatch, request denied',
+            undefined,
+            401,
+          );
+        }
+
         await this.driverService.deleteDriver(driverId, companyId, tx);
         return await this.userService.deleteUser(
           getDriver.userId,
@@ -147,56 +156,17 @@ export class DriverController extends BaseController {
     });
   };
 
-  deleteDriverImage = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ): Promise<void> => {
-    await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.driverId) {
-        throw new AppError(
-          ErrorCode.UNAUTHORIZED,
-          true,
-          'Company/Driver id not found',
-          undefined,
-          401,
-        );
-      }
-
-      const companyId = req.user.companyId;
-      const driverId = Number(req.params.driverId);
-      const [imageUrl, userId] = await this.driverService.getImageUrlById(
-        driverId,
-        companyId,
-      );
-
-      if (!imageUrl) {
-        throw new AppError(
-          ErrorCode.NOT_FOUND,
-          true,
-          'No image URL found for the driver',
-          undefined,
-          404,
-        );
-      }
-
-      await this.userService.updateUser(userId, companyId, { image: null });
-
-      return await this.s3Service.deleteFile(imageUrl);
-    });
-  };
-
   getDriverById = async (
     req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId || !req.params.driverId) {
+      if (!req.user.companyId || !req.params.driverId || !req.user.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company/Driver id not found',
+          'Company/Driver/Terminal id not found',
           undefined,
           401,
         );
@@ -205,7 +175,22 @@ export class DriverController extends BaseController {
       const companyId = req.user.companyId;
       const driverId = Number(req.params.driverId);
 
-      return await this.driverService.getDriverById(driverId, companyId);
+      const getDriver = await this.driverService.getDriverById(
+        driverId,
+        companyId,
+      );
+
+      if (req.user.terminalId !== getDriver.terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Terminal mismatch, request denied',
+          undefined,
+          401,
+        );
+      }
+
+      return getDriver;
     });
   };
 
@@ -238,11 +223,11 @@ export class DriverController extends BaseController {
     next: NextFunction,
   ): Promise<void> => {
     await this.handleRequest(req, res, next, async () => {
-      if (!req.user.companyId) {
+      if (!req.user.companyId || !req.user.userId || !req.user.terminalId) {
         throw new AppError(
           ErrorCode.UNAUTHORIZED,
           true,
-          'Company id not found',
+          'Company/User/Terminal id not found',
           undefined,
           401,
         );
@@ -251,10 +236,20 @@ export class DriverController extends BaseController {
       return await prisma.$transaction(async (tx) => {
         const companyId = req.user.companyId;
         const getDriver = await this.driverService.getDriverById(
-          req.user.userId,
+          req.body.id,
           companyId,
           tx,
         );
+
+        if (req.user.terminalId !== getDriver.terminalId) {
+          throw new AppError(
+            ErrorCode.UNAUTHORIZED,
+            true,
+            'Terminal mismatch, request denied',
+            undefined,
+            401,
+          );
+        }
 
         const getUser = await this.userService.getUserById(
           getDriver.userId,
@@ -270,7 +265,6 @@ export class DriverController extends BaseController {
           lastLogin: req.body.data.lastLogin ?? getUser.lastLogin,
           lastName: req.body.data.lastName ?? getUser.lastName,
           phone: req.body.data.phone ?? getUser.phone,
-          terminalId: req.body.data.terminalId ?? getUser.terminalId,
           timezone: req.body.data.timezone ?? getUser.timezone,
         };
 
@@ -289,7 +283,6 @@ export class DriverController extends BaseController {
           licenseNumber: req.body.data.licenseNumber ?? getDriver.licenseNumber,
           sinExpiry: req.body.data.sinExpiry ?? getDriver.sinExpiry,
           sinNumber: req.body.data.sinNumber ?? getDriver.sinNumber,
-          terminalId: req.body.data.terminalId ?? getDriver.terminalId,
         };
 
         return await this.driverService.updateDriver(
