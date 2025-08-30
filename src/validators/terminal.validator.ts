@@ -3,42 +3,8 @@ import { z } from 'zod';
 export const createTerminalSchema = z.object({
   body: z.object({
     data: z.object({
-      address: z.preprocess(
-        (val) => {
-          if (typeof val === 'string' && val === '') {
-            return null;
-          }
-          return val;
-        },
-        z
-          .string()
-          .nullable()
-          .optional()
-          .refine(
-            (val) => val === undefined || val === null || val.length > 0,
-            {
-              error: 'Address must be a non-empty string',
-            },
-          ),
-      ),
-      city: z.preprocess(
-        (val) => {
-          if (typeof val === 'string' && val === '') {
-            return null;
-          }
-          return val;
-        },
-        z
-          .string()
-          .nullable()
-          .optional()
-          .refine(
-            (val) => val === undefined || val === null || val.length > 0,
-            {
-              error: 'City must be a non-empty string',
-            },
-          ),
-      ),
+      address: z.string().min(1, { error: 'Address is required' }),
+      city: z.string().min(1, { error: 'City is required' }),
       isActive: z.boolean().optional(),
       managerId: z.preprocess(
         (val) => {
@@ -55,60 +21,9 @@ export const createTerminalSchema = z.object({
             error: 'Manager Id must be a positive number',
           }),
       ),
-      name: z.preprocess(
-        (val) => {
-          if (typeof val === 'string' && val === '') {
-            return null;
-          }
-          return val;
-        },
-        z
-          .string()
-          .nullable()
-          .optional()
-          .refine(
-            (val) => val === undefined || val === null || val.length > 0,
-            {
-              error: 'Name must be a non-empty string',
-            },
-          ),
-      ),
-      postalCode: z.preprocess(
-        (val) => {
-          if (typeof val === 'string' && val === '') {
-            return null;
-          }
-          return val;
-        },
-        z
-          .string()
-          .nullable()
-          .optional()
-          .refine(
-            (val) => val === undefined || val === null || val.length > 0,
-            {
-              error: 'Postal code must be a non-empty string',
-            },
-          ),
-      ),
-      province: z.preprocess(
-        (val) => {
-          if (typeof val === 'string' && val === '') {
-            return null;
-          }
-          return val;
-        },
-        z
-          .string()
-          .nullable()
-          .optional()
-          .refine(
-            (val) => val === undefined || val === null || val.length > 0,
-            {
-              error: 'Province must be a non-empty string',
-            },
-          ),
-      ),
+      name: z.string().min(1, { error: 'Name is required' }),
+      postalCode: z.string().min(1, { error: 'Postal code is required' }),
+      province: z.string().min(1, { error: 'Province is required' }),
     }),
   }),
 });

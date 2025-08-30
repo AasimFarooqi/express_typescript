@@ -132,13 +132,21 @@ export const createVehicleSchema = z.object({
             },
           ),
       ),
-      purchasePrice: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val >= 0, {
-          error: 'Purchase price be a non negative number',
-        }),
+      purchasePrice: z.preprocess(
+        (val) => {
+          if (typeof val === 'number' && val === 0) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .number()
+          .nullable()
+          .optional()
+          .refine((val) => val === null || val === undefined || val > 0, {
+            error: 'Purchase price be a non negative number',
+          }),
+      ),
       registrationExpiry: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
