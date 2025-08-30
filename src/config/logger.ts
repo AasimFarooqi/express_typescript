@@ -15,7 +15,7 @@ const logger: Logger = pino({
       return { level: label.toUpperCase() };
     },
   },
-  level: process.env.PINO_LOG_LEVEL ?? 'info',
+  level: 'info',
   timestamp: pino.stdTimeFunctions.isoTime,
   transport: {
     options: {
