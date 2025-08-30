@@ -1,11 +1,11 @@
 import { BaseController } from '#controllers/base.controller.js';
-import DashboardCountService from '#services/dashboard/dashboardCount.service.js';
+import { DashboardCountService } from '#services/dashboard/dashboardCount.service.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { NextFunction, Request, Response } from 'express';
 
 export class DashboardCountController extends BaseController {
-  constructor(private dashboardCountService: typeof DashboardCountService) {
+  constructor(private dashboardCountService: DashboardCountService) {
     super();
   }
 
@@ -26,9 +26,21 @@ export class DashboardCountController extends BaseController {
       }
 
       const companyId = req.user.companyId;
-      return await this.dashboardCountService.terminalCount(companyId);
+      const terminalCount =
+        await this.dashboardCountService.terminalCount(companyId);
+      const managerCount =
+        await this.dashboardCountService.managerCount(companyId);
+      const vehicleCount =
+        await this.dashboardCountService.vehicleCount(companyId);
+      const driverCount =
+        await this.dashboardCountService.driverCount(companyId);
+
+      return [
+        { terminalCount: terminalCount },
+        { managerCount: managerCount },
+        { vehicleCount: vehicleCount },
+        { driverCount: driverCount },
+      ];
     });
   };
 }
-
-export default new DashboardCountController(DashboardCountService);

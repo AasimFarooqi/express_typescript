@@ -7,6 +7,7 @@ import { authLimiter } from '#middleware/rateLimiter.js';
 import { requestId } from '#middleware/requestId.js';
 import { setupSecurityHeaders } from '#middleware/securityHeaders.js';
 import authRoutes from '#routes/auth.route.js';
+import dashboardRoutes from '#routes/dashboard.route.js';
 import driverRoutes from '#routes/driver.route.js';
 import managerRoutes from '#routes/manager.route.js';
 import managerDriverRoutes from '#routes/managerDriver.route.js';
@@ -74,6 +75,7 @@ app.use('/api/driver', driverRoutes);
 app.use('/api/manager-driver', managerDriverRoutes);
 app.use('/api/role', roleRoutes);
 app.use('/api/s3', s3Routes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // Add this as the last middleware (before error handler)
 app.use(notFoundHandler);

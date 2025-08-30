@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-class DashboardCountService {
+export class DashboardCountService {
   async driverCount(companyId: number) {
     const drivers = await prisma.user.findMany({
       select: { isActive: true },
@@ -93,5 +93,3 @@ class DashboardCountService {
     };
   }
 }
-
-export default new DashboardCountService();
