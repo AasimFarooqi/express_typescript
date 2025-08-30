@@ -183,21 +183,7 @@ export const createVehicleSchema = z.object({
           }),
       ),
       vin: z.string().min(1, { error: 'VIN is required' }),
-      year: z.preprocess(
-        (val) => {
-          if (typeof val === 'number' && val === 0) {
-            return null;
-          }
-          return val;
-        },
-        z
-          .number()
-          .nullable()
-          .optional()
-          .refine((val) => val === null || val === undefined || val >= 2000, {
-            error: 'Year must be 2000 or later',
-          }),
-      ),
+      year: z.number().min(1886, { error: 'Year must be 1886 or later' }),
     }),
   }),
 });
@@ -218,24 +204,43 @@ export const updateVehicleSchema = z.object({
         })
         .nullable()
         .optional(),
-      cvseInspectionExpiry: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'CVSE inspection expiry must be a valid date',
-          },
-        ),
-      fuelType: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Fuel type must be a non-empty string',
-        }),
+      cvseInspectionExpiry: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'CVSE inspection must be a valid date',
+            },
+          ),
+      ),
+      fuelType: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Fuel type must be a non-empty string',
+            },
+          ),
+      ),
       image: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
@@ -254,101 +259,158 @@ export const updateVehicleSchema = z.object({
             },
           ),
       ),
-      insuranceExpiry: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'Insurance expiry must be a valid date',
-          },
-        ),
-      insurancePolicyNumber: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Insurance policy number must be a non-empty string',
-        }),
+      insuranceExpiry: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Insurance expiry must be a valid date',
+            },
+          ),
+      ),
+      insurancePolicyNumber: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Insurance policy number must be a non-empty string',
+            },
+          ),
+      ),
       isActive: z.boolean().optional(),
       licensePlate: z
         .string()
-        .nullable()
         .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
+        .refine((val) => val === undefined || val.length > 0, {
           error: 'License plate must be a non-empty string',
         }),
       make: z
         .string()
-        .nullable()
         .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
+        .refine((val) => val === undefined || val.length > 0, {
           error: 'Make must be a non-empty string',
         }),
       model: z
         .string()
-        .nullable()
         .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
+        .refine((val) => val === undefined || val.length > 0, {
           error: 'Model must be a non-empty string',
         }),
-      notes: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Notes must be a non-empty string',
-        }),
-      purchaseDate: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'Purchase date must be a valid date',
-          },
-        ),
-      purchasePrice: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val >= 0, {
-          error: 'Purchase price must be a non-negative number',
-        }),
-      registrationExpiry: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'Registration expiry must be a valid date',
-          },
-        ),
+      notes: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Notes must be a non-empty string',
+            },
+          ),
+      ),
+      purchaseDate: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Purchase date must be a valid date',
+            },
+          ),
+      ),
+      purchasePrice: z.preprocess(
+        (val) => {
+          if (typeof val === 'number' && val === 0) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .number()
+          .nullable()
+          .optional()
+          .refine((val) => val === null || val === undefined || val > 0, {
+            error: 'Purchase price be a non negative number',
+          }),
+      ),
+      registrationExpiry: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Registration expiry must be a valid date',
+            },
+          ),
+      ),
       terminalId: z.number({ error: 'Terminal Id is required' }),
-      typeId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Type ID must be a positive number',
-        }),
+      typeId: z.preprocess(
+        (val) => {
+          if (typeof val === 'number' && val === 0) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .number()
+          .nullable()
+          .optional()
+          .refine((val) => val === null || val === undefined || val >= 0, {
+            error: 'Type id be a non negative number',
+          }),
+      ),
       vin: z
         .string()
-        .nullable()
         .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
+        .refine((val) => val === undefined || val.length > 0, {
           error: 'VIN must be a non-empty string',
         }),
       year: z
         .number()
         .min(1886, { error: 'Year must be 1886 or later' })
-        .nullable()
         .optional(),
     }),
     id: z.number().refine((val) => val > 0, {
