@@ -2,15 +2,13 @@ import type { Secret } from 'jsonwebtoken';
 import type { StringValue } from 'ms';
 
 import { User } from '#@types/index.js';
+import { prisma } from '#config/database.js';
 import logger from '#config/logger.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { Response } from 'express';
 import jwt from 'jsonwebtoken';
-
-const prisma = new PrismaClient();
 
 export class AuthService {
   async login(email: string, password: string, res: Response, client: string) {

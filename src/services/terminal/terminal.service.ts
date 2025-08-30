@@ -1,10 +1,8 @@
 import type { Terminal } from '@prisma/client';
 
+import { prisma } from '#config/database.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
 
 export class TerminalService {
   async createTerminal(data: Omit<Terminal, 'createdAt' | 'id' | 'updatedAt'>) {

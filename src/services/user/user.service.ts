@@ -1,10 +1,9 @@
 import type { User } from '@prisma/client';
 
+import { prisma } from '#config/database.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
 import { Prisma, PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
 
 export class UserService {
   async createUser(

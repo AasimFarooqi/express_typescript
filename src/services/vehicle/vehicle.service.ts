@@ -1,11 +1,9 @@
 import type { Vehicle } from '@prisma/client';
 
+import { prisma } from '#config/database.js';
 import { AppError } from '#utils/appError.js';
 import { ErrorCode } from '#utils/errorCodes.js';
-import { PrismaClient } from '@prisma/client';
 import { Request } from 'express';
-
-const prisma = new PrismaClient();
 
 export class VehicleService {
   async createVehicle(data: Omit<Vehicle, 'createdAt' | 'id' | 'updatedAt'>) {
