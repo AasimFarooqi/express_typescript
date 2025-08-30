@@ -91,7 +91,7 @@ export const createManagerDriverSchema = z.object({
             },
           ),
       ),
-      isActive: z.boolean().nullable().optional(),
+      isActive: z.boolean().optional(),
       lastLogin: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
