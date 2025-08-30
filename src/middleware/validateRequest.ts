@@ -5,12 +5,15 @@ import { z } from 'zod';
 export const validateRequest = (schema: z.ZodObject) => {
   return (req: Request, _res: Response, next: NextFunction): void => {
     try {
-      schema.parse({
+      const validatedData = schema.parse({
         body: req.body as unknown,
         headers: req.headers,
         params: req.params,
         query: req.query,
       });
+
+      req.body = validatedData.body;
+
       next();
     } catch (error) {
       if (error instanceof z.ZodError) {

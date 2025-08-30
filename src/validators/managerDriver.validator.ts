@@ -7,9 +7,8 @@ export const createManagerDriverSchema = z.object({
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -38,37 +37,48 @@ export const createManagerDriverSchema = z.object({
         )
         .nullable()
         .optional(),
-      currentVehicleId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Current vehicle Id must be a positive number',
-        }),
+      currentVehicleId: z.preprocess(
+        (val) => {
+          if (typeof val === 'number' && val === 0) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .number()
+          .nullable()
+          .optional()
+          .refine((val) => val === null || val === undefined || val > 0, {
+            error: 'Current vehicle Id must be a positive number',
+          }),
+      ),
       email: z.email({ error: 'Invalid email address' }),
       firstName: z.string().min(1, { error: 'First name is required' }),
       hireDate: z.preprocess(
         (val) => {
-          if (val === '' || val === null || val === undefined) {
+          if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
-        z.coerce
-          .date()
+        z
+          .string()
+          .pipe(z.coerce.date())
           .nullable()
-          .refine((val) => val === null || !isNaN(val.getTime()), {
-            error: 'Hire date must be a valid date',
-          }),
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Hire date must be a valid date',
+            },
+          ),
       ),
       image: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -82,17 +92,25 @@ export const createManagerDriverSchema = z.object({
           ),
       ),
       isActive: z.boolean().nullable().optional(),
-      lastLogin: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'Last login must be a valid date',
-          },
-        ),
+      lastLogin: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Last login must be a valid date',
+            },
+          ),
+      ),
       lastName: z.string().min(1, { error: 'Last name is required' }),
       licenseClass: z.string().min(1, { error: 'License class is required' }),
       licenseExpiry: z
@@ -104,33 +122,63 @@ export const createManagerDriverSchema = z.object({
       licenseNumber: z.string().min(1, { error: 'License number is required' }),
       password: z
         .string()
-        .min(6, { error: 'Password is must be six characters long' }),
-      phone: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Phone must be a non-empty string',
-        }),
-      sinExpiry: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === null || val === undefined || !isNaN(val.getTime()),
-          {
-            error: 'SIN expiry must be a valid date',
-          },
-        ),
+        .min(6, { error: 'Password must be six characters long' }),
+      phone: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Phone must be a non-empty string',
+            },
+          ),
+      ),
+      sinExpiry: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'SIN expiry must be a valid date',
+            },
+          ),
+      ),
       sinNumber: z.string().min(1, { error: 'SIN number is required' }),
-      timezone: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val.length > 0, {
-          error: 'Timezone must be a non-empty string',
-        }),
+      timezone: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Timezone must be a non-empty string',
+            },
+          ),
+      ),
     }),
   }),
 });
@@ -142,9 +190,8 @@ export const updateManagerDriverSchema = z.object({
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -173,13 +220,21 @@ export const updateManagerDriverSchema = z.object({
         )
         .nullable()
         .optional(),
-      currentVehicleId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === null || val === undefined || val > 0, {
-          error: 'Current vehicle ID must be a positive number',
-        }),
+      currentVehicleId: z.preprocess(
+        (val) => {
+          if (typeof val === 'number' && val === 0) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .number()
+          .nullable()
+          .optional()
+          .refine((val) => val === null || val === undefined || val > 0, {
+            error: 'Current vehicle Id must be a positive number',
+          }),
+      ),
       email: z
         .string()
         .nullable()
@@ -198,24 +253,27 @@ export const updateManagerDriverSchema = z.object({
         (val) => {
           if (val === '' || val === null || val === undefined) {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
-        z.coerce
-          .date()
+        z
+          .string()
+          .pipe(z.coerce.date())
           .nullable()
-          .refine((val) => val === null || !isNaN(val.getTime()), {
-            error: 'Hire date must be a valid date',
-          }),
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Hire date must be a valid date',
+            },
+          ),
       ),
       image: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -306,7 +364,7 @@ export const updateManagerDriverSchema = z.object({
         }),
     }),
     id: z.number().refine((val) => val > 0, {
-      error: 'Driver ID must be a positive number',
+      error: 'Driver Id must be a positive number',
     }),
   }),
 });

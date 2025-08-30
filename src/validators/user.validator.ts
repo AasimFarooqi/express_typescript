@@ -3,22 +3,29 @@ import { z } from 'zod';
 export const createUserSchema = z.object({
   body: z.object({
     data: z.strictObject({
-      companyId: z
-        .number()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val > 0, {
-          error: 'Company ID must be a positive number',
-        }),
+      companyId: z.preprocess(
+        (val) => {
+          if (typeof val === 'number' && val === 0) {
+            return null;
+          }
+          return val;
+        },
+        z
+          .number()
+          .nullable()
+          .optional()
+          .refine((val) => val === null || val === undefined || val > 0, {
+            error: 'Company Id must be a positive number',
+          }),
+      ),
       email: z.email({ error: 'Invalid email address' }),
       firstName: z.string().min(1, { error: 'First name is required' }),
       image: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
             return null;
-          } else {
-            return val;
           }
+          return val;
         },
         z
           .string()
@@ -32,36 +39,66 @@ export const createUserSchema = z.object({
           ),
       ),
       isActive: z.boolean().optional(),
-      lastLogin: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === undefined || val === null || !isNaN(val.getTime()),
-          {
-            error: 'Last login must be a valid date',
-          },
-        ),
+      lastLogin: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Last login must be a valid date',
+            },
+          ),
+      ),
       lastName: z.string().min(1, { error: 'Last name is required' }),
       password: z
         .string()
         .min(6, { error: 'Password is must be six characters long' }),
-      phone: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
-          error: 'Phone must be a non-empty string',
-        }),
+      phone: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Phone must be a non-empty string',
+            },
+          ),
+      ),
       terminalId: z.number({ error: 'Terminal Id is required' }),
-      timezone: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
-          error: 'Timezone must be a non-empty string',
-        }),
+      timezone: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Timezone must be a non-empty string',
+            },
+          ),
+      ),
       tokenVersion: z
         .number()
         .nullable()
