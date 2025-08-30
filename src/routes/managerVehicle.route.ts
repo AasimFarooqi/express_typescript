@@ -41,5 +41,10 @@ router.get(
   requireAuth,
   managerVehicleController.getVehicleById,
 );
+router.delete(
+  '/delete-vehicle-image/:vehicleId',
+  requireAuth,
+  managerVehicleController.deleteManagerVehicleImage,
+);
 
 export default router;

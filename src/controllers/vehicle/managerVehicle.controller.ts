@@ -46,6 +46,55 @@ export class ManagerVehicleController extends BaseController {
     });
   };
 
+  deleteManagerVehicleImage = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (
+        !req.user.companyId ||
+        !req.params.vehicleId ||
+        !req.user.terminalId
+      ) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/Vehicle/Terminal id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      const vehicleId = Number(req.params.vehicleId);
+      const [imageUrl, terminalId] = await this.vehicleService.getImageUrlById(
+        vehicleId,
+        companyId,
+      );
+
+      if (req.user.terminalId !== terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Terminal mismatch, request denied',
+          undefined,
+          401,
+        );
+      }
+
+      await this.vehicleService.updateVehicle(vehicleId, companyId, {
+        image: null,
+      });
+
+      if (imageUrl) {
+        return await this.s3Service.deleteFile(imageUrl);
+      }
+
+      return 'No image to delete';
+    });
+  };
+
   deleteVehicle = async (
     req: Request,
     res: Response,
