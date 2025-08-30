@@ -3,21 +3,13 @@ import { z } from 'zod';
 export const createManagerVehicleSchema = z.object({
   body: z.object({
     data: z.strictObject({
-      currentOdometer: z.preprocess(
-        (val) => {
-          if (typeof val === 'number' && val === 0) {
-            return null;
-          }
-          return val;
-        },
-        z
-          .number()
-          .nullable()
-          .optional()
-          .refine((val) => val === null || val === undefined || val >= 0, {
-            error: 'Current odometer be a non negative number',
-          }),
-      ),
+      currentOdometer: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === null || val === undefined || val >= 0, {
+          error: 'Current odometer be a non negative number',
+        }),
       currentStatus: z
         .enum(['AVAILABLE', 'IN_USE', 'IN_MAINTENANCE', 'OUT_OF_SERVICE'], {
           error: 'Invalid current status',
@@ -83,18 +75,21 @@ export const createManagerVehicleSchema = z.object({
       ),
       insurancePolicyNumber: z.preprocess(
         (val) => {
-          if (typeof val === 'number' && val === 0) {
+          if (typeof val === 'string' && val === '') {
             return null;
           }
           return val;
         },
         z
-          .number()
+          .string()
           .nullable()
           .optional()
-          .refine((val) => val === null || val === undefined || val > 0, {
-            error: 'Insurance policy number Id must be a positive number',
-          }),
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Insurance policy number must be a non-empty string',
+            },
+          ),
       ),
       isActive: z.boolean().optional(),
       licensePlate: z.string().min(1, { error: 'License plate is required' }),
@@ -137,21 +132,13 @@ export const createManagerVehicleSchema = z.object({
             },
           ),
       ),
-      purchasePrice: z.preprocess(
-        (val) => {
-          if (typeof val === 'number' && val === 0) {
-            return null;
-          }
-          return val;
-        },
-        z
-          .number()
-          .nullable()
-          .optional()
-          .refine((val) => val === null || val === undefined || val >= 0, {
-            error: 'Purchase must be a non negative number',
-          }),
-      ),
+      purchasePrice: z
+        .number()
+        .nullable()
+        .optional()
+        .refine((val) => val === null || val === undefined || val >= 0, {
+          error: 'Purchase price be a non negative number',
+        }),
       registrationExpiry: z.preprocess(
         (val) => {
           if (typeof val === 'string' && val === '') {
