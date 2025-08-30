@@ -159,6 +159,47 @@ export class ManagerDriverController extends BaseController {
     });
   };
 
+  deleteManagerDriverImage = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    await this.handleRequest(req, res, next, async () => {
+      if (!req.user.companyId || !req.params.driverId || !req.user.terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Company/Driver/Terminal id not found',
+          undefined,
+          401,
+        );
+      }
+
+      const companyId = req.user.companyId;
+      const driverId = Number(req.params.driverId);
+      const [imageUrl, userId, terminalId] =
+        await this.driverService.getImageUrlById(driverId, companyId);
+
+      if (req.user.terminalId !== terminalId) {
+        throw new AppError(
+          ErrorCode.UNAUTHORIZED,
+          true,
+          'Terminal mismatch, request denied',
+          undefined,
+          401,
+        );
+      }
+
+      await this.userService.updateUser(userId, companyId, { image: null });
+
+      if (imageUrl) {
+        return await this.s3Service.deleteFile(imageUrl);
+      }
+
+      return 'No image to delete';
+    });
+  };
+
   getDriverById = async (
     req: Request,
     res: Response,

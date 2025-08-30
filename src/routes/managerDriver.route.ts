@@ -47,5 +47,10 @@ router.get(
   requireAuth,
   managerDriverController.getDriverById,
 );
+router.delete(
+  '/delete-driver-image/:driverId',
+  requireAuth,
+  managerDriverController.deleteManagerDriverImage,
+);
 
 export default router;

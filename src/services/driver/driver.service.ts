@@ -93,7 +93,6 @@ export class DriverService {
       );
     }
 
-    console.log(driver.userId);
     const user = await tx.user.findFirst({
       select: { id: true, image: true, terminalId: true },
       where: { companyId, id: driver.userId },
