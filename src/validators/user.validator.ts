@@ -101,9 +101,8 @@ export const createUserSchema = z.object({
       ),
       tokenVersion: z
         .number()
-        .nullable()
         .optional()
-        .refine((val) => val === undefined || val === null || val >= 0, {
+        .refine((val) => val === undefined || val >= 0, {
           error: 'Token version must be a non-negative number',
         }),
     }),
@@ -118,14 +117,13 @@ export const updateUserSchema = z.object({
         .nullable()
         .optional()
         .refine((val) => val === undefined || val === null || val > 0, {
-          error: 'Company ID must be a positive number',
+          error: 'Company Id must be a positive number',
         }),
-      email: z.email({ error: 'Invalid email address' }).nullable().optional(),
+      email: z.email({ error: 'Invalid email address' }).optional(),
       firstName: z
         .string()
-        .nullable()
         .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
+        .refine((val) => val === undefined || val.length > 0, {
           error: 'First name be a non-empty string',
         }),
       image: z.preprocess(
@@ -148,44 +146,72 @@ export const updateUserSchema = z.object({
           ),
       ),
       isActive: z.boolean().optional(),
-      lastLogin: z
-        .string()
-        .pipe(z.coerce.date())
-        .nullable()
-        .optional()
-        .refine(
-          (val) => val === undefined || val === null || !isNaN(val.getTime()),
-          {
-            error: 'Last login must be a valid date',
-          },
-        ),
+      lastLogin: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .pipe(z.coerce.date())
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === null || val === undefined || !isNaN(val.getTime()),
+            {
+              error: 'Last login must be a valid date',
+            },
+          ),
+      ),
       lastName: z
         .string()
-        .nullable()
         .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
+        .refine((val) => val === undefined || val.length > 0, {
           error: 'Last name be a non-empty string',
         }),
-      phone: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
-          error: 'Phone must be a non-empty string',
-        }),
+      phone: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Phone must be a non-empty string',
+            },
+          ),
+      ),
       terminalId: z.number({ error: 'Terminal Id is required' }),
-      timezone: z
-        .string()
-        .nullable()
-        .optional()
-        .refine((val) => val === undefined || val === null || val.length > 0, {
-          error: 'Timezone must be a valid date',
-        }),
+      timezone: z.preprocess(
+        (val) => {
+          if (typeof val === 'string' && val === '') {
+            return null;
+          }
+          return val;
+        },
+        z
+          .string()
+          .nullable()
+          .optional()
+          .refine(
+            (val) => val === undefined || val === null || val.length > 0,
+            {
+              error: 'Timezone must be a non-empty string',
+            },
+          ),
+      ),
       tokenVersion: z
         .number()
-        .nullable()
         .optional()
-        .refine((val) => val === undefined || val === null || val >= 0, {
+        .refine((val) => val === undefined || val >= 0, {
           error: 'Token version must be a non-negative number',
         }),
     }),
